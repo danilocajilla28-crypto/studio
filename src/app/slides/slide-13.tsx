@@ -31,7 +31,7 @@ const Slide13 = ({ onPlayVideo }: { onPlayVideo: (url:string) => void }) => {
             </Button>
           </div>
           {actionReactionImage && (
-            <div className="relative w-full h-96">
+            <div className="relative w-full aspect-video">
               <Image
                 src={actionReactionImage.imageUrl}
                 alt={actionReactionImage.description}

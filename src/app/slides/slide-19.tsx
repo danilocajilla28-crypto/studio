@@ -21,14 +21,15 @@ const Slide19 = () => {
         <div className="grid md:grid-cols-2 gap-8 items-center w-full max-w-4xl mb-8">
             {kahootImage && (
                 <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
-                    <Image
-                        src={kahootImage.imageUrl}
-                        alt={kahootImage.description}
-                        data-ai-hint={kahootImage.imageHint}
-                        width={600}
-                        height={338}
-                        className="rounded-lg object-cover w-full"
-                    />
+                    <div className="relative w-full aspect-video">
+                        <Image
+                            src={kahootImage.imageUrl}
+                            alt={kahootImage.description}
+                            data-ai-hint={kahootImage.imageHint}
+                            fill
+                            className="rounded-lg object-contain"
+                        />
+                    </div>
                 </Card>
             )}
             <Card className="bg-card/50 backdrop-blur-sm border-primary/20">

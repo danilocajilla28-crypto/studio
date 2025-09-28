@@ -20,14 +20,15 @@ const Slide8 = () => {
             </div>
             {inertiaImage && (
                 <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
-                    <Image
-                        src={inertiaImage.imageUrl}
-                        alt={inertiaImage.description}
-                        data-ai-hint={inertiaImage.imageHint}
-                        width={800}
-                        height={450}
-                        className="rounded-lg object-cover w-full"
-                    />
+                    <div className="relative w-full aspect-video">
+                        <Image
+                            src={inertiaImage.imageUrl}
+                            alt={inertiaImage.description}
+                            data-ai-hint={inertiaImage.imageHint}
+                            fill
+                            className="rounded-lg object-contain"
+                        />
+                    </div>
                 </Card>
             )}
         </div>
