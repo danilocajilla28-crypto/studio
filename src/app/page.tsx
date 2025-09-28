@@ -47,7 +47,7 @@ export default function Home() {
     }
   }, [totalSlides]);
 
-  const handleQuizCompletion = useCallback(async (performance: Record<string, any>) => {
+    const handleQuizCompletion = useCallback(async (performance: Record<string, any>) => {
     try {
       const performanceString = JSON.stringify(performance);
       const performanceB64 = Buffer.from(performanceString).toString('base64');
@@ -60,7 +60,7 @@ export default function Home() {
 
       const result = await adaptiveLearningPath({
         studentId: 'student123',
-        currentSlide: 13, // Slide 14 is index 13
+        currentSlide: 15, // Slide 16 is index 15
         performanceData: dataUri,
       });
       
@@ -92,7 +92,8 @@ export default function Home() {
   const slides = useMemo(() =>
     slideComponents.map((SlideComponent, index) => {
       const props: any = { onPlayVideo: openVideo };
-      if (index === 13) { // Slide 14 is at index 13
+      // Pass onQuizComplete to Slide 16 (index 15)
+      if (index === 15) { 
         props.onQuizComplete = handleQuizCompletion;
       }
       return <SlideComponent key={index} {...props} />;
@@ -100,18 +101,21 @@ export default function Home() {
   );
   
   return (
-    <div className="relative w-full h-screen bg-background font-body overflow-hidden">
+    <div className="relative w-full h-screen font-body overflow-hidden">
       <Background />
-      <main className="relative z-10 w-full h-full">
-        <div
-          className="w-full h-full transition-transform duration-1000 ease-in-out"
-          style={{ transform: `translateY(-${currentSlide * 100}vh)` }}
-        >
-          {slides.map((slide, index) => (
-            <div key={index} id={`slide-${index + 1}`} className="w-full h-screen">
-              {slide}
-            </div>
-          ))}
+      <main className="relative z-10 flex items-center justify-center w-full h-full p-4 md:p-8">
+        {/* Book-like container */}
+        <div className="relative w-full h-full max-w-7xl max-h-[90vh] aspect-[16/9] bg-card/10 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
+          <div
+            className="w-full h-full flex transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {slides.map((slide, index) => (
+              <div key={index} id={`slide-${index + 1}`} className="w-full h-full flex-shrink-0">
+                {slide}
+              </div>
+            ))}
+          </div>
         </div>
       </main>
 
@@ -121,7 +125,7 @@ export default function Home() {
         onNext={goToNextSlide}
         onPrev={goToPrevSlide}
       />
-      <ProgressTracker currentSlide={currentSlide} totalSlides={totalSlides} />
+      <ProgressTracker currentSlide={currentSlide} totalSlides={totalSlides} goToSlide={goToSlide} />
 
       <AlertDialog open={showRecommendation} onOpenChange={setShowRecommendation}>
         <AlertDialogContent>
@@ -158,7 +162,7 @@ export default function Home() {
               <iframe
                 width="100%"
                 height="100%"
-                src={videoUrl}
+                src={videoUrl.replace("watch?v=", "embed/")}
                 title="YouTube video player"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

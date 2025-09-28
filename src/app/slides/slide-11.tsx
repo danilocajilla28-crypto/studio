@@ -1,19 +1,39 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { TrendingUp, Weight } from "lucide-react";
+
+const concepts = [
+    {
+        icon: <TrendingUp className="w-10 h-10 text-primary" />,
+        title: "Direct Proportionality",
+        description: "If you double the force (F) applied to an object, you double its acceleration (a), assuming the mass (m) stays constant. More force equals more acceleration.",
+    },
+    {
+        icon: <Weight className="w-10 h-10 text-primary" />,
+        title: "Inverse Proportionality",
+        description: "If you double the mass (m) of an object, you halve its acceleration (a), assuming the force (F) stays constant. More mass means less acceleration for the same force.",
+    },
+];
 
 const Slide11 = () => {
   return (
     <Slide>
-      <div className="w-full max-w-4xl text-center space-y-8">
-        <h2 className="font-headline text-5xl font-bold text-primary text-glow">Newton's Third Law</h2>
-        <h3 className="font-headline text-3xl font-bold text-primary-foreground">(Law of Action-Reaction)</h3>
-        
-        <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-center">
-            <CardContent className="p-6 text-xl text-muted-foreground leading-relaxed">
-                <p>For every action, there is an equal and opposite reaction. This means that in every interaction, there is a pair of forces acting on the two interacting objects. The size of the forces on the first object equals the size of the force on the second object.</p>
-            </CardContent>
-        </Card>
-      </div>
+        <div className="w-full max-w-4xl space-y-6">
+            <h2 className="font-headline text-4xl font-bold mb-8 text-primary">Second Law: Key Concepts</h2>
+            <div className="flex flex-col md:flex-row gap-6">
+                {concepts.map((concept, i) => (
+                    <Card key={i} className="bg-card/50 backdrop-blur-sm border-primary/20 w-full flex-1">
+                        <CardHeader className="items-center gap-4">
+                            {concept.icon}
+                            <CardTitle className="text-accent text-2xl">{concept.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-muted-foreground text-center text-lg">
+                            {concept.description}
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
     </Slide>
   );
 };

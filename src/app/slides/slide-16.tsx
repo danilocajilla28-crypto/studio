@@ -1,5 +1,6 @@
 "use client";
 
+import React from 'react';
 import Slide from "@/components/motion-verse/slide";
 import { Button } from "@/components/ui/button";
 import { Rocket } from "lucide-react";
@@ -7,16 +8,16 @@ import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent } from "@/components/ui/card";
 
-const kahootUrl = "https://kahoot.it/challenge/06602168?challenge-id=5f3b2251-fa1a-4425-b53c-bca0910ca911_1759072707528";
+const kahootUrl = "https://kahoot.it/challenge/03674253?challenge-id=5f3b2251-fa1a-4425-b53c-bca0910ca911_1759071929442";
 
 const Slide16 = () => {
-    const kahootImage = PlaceHolderImages.find(img => img.id === 'kahoot-logo');
-    
+  const kahootImage = PlaceHolderImages.find(img => img.id === 'kahoot-logo');
+
   return (
     <Slide>
       <div className="w-full max-w-5xl">
-        <h2 className="font-headline text-4xl font-bold text-primary">Short Quiz (Summative Kahoot! Assessment)</h2>
-        <p className="text-muted-foreground mb-8">A final, comprehensive quiz covering all three laws.</p>
+        <h2 className="font-headline text-4xl font-bold text-accent">Activity 3: Newton's Law Challenge</h2>
+        <p className="text-muted-foreground mb-8">A formative check-in to test your knowledge.</p>
         
         <div className="grid md:grid-cols-2 gap-8 items-center w-full max-w-4xl mb-8">
             {kahootImage && (
@@ -35,19 +36,19 @@ const Slide16 = () => {
                 <CardContent className="p-6 text-muted-foreground leading-relaxed text-left space-y-4">
                     <h3 className="font-bold text-lg text-primary-foreground">Instructions:</h3>
                     <ol className="list-decimal list-inside space-y-2">
-                        <li>Click the "Take Final Kahoot!" button to open the quiz in a new tab.</li>
-                        <li>This is your final assessment, so take your time and read each question carefully.</li>
-                        <li>Enter your name to begin.</li>
-                        <li>Good luck!</li>
+                        <li>Click the "Launch Kahoot! Now" button to open the quiz in a new tab.</li>
+                        <li>Enter a nickname to join the game.</li>
+                        <li>Answer the questions to the best of your ability.</li>
+                        <li>Once finished, you can close the Kahoot! tab and return here to continue.</li>
                     </ol>
                 </CardContent>
             </Card>
         </div>
 
-        <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-pulse" asChild>
+        <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground animate-pulse" asChild>
           <a href={kahootUrl} target="_blank" rel="noopener noreferrer">
             <Rocket className="mr-2 h-6 w-6"/>
-            Take Final Kahoot!
+            Launch Kahoot! Now
           </a>
         </Button>
       </div>

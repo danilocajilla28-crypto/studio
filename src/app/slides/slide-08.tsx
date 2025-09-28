@@ -1,47 +1,37 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Space, Car } from "lucide-react";
-
-const examples = [
-    {
-        icon: <Space className="w-10 h-10 text-primary" />,
-        title: "Static Inertia",
-        description: "An object in space will stay in one place unless a force moves it. On Earth, a book on a table stays put until you push it.",
-    },
-    {
-        icon: <Car className="w-10 h-10 text-primary" />,
-        title: "Dynamic Inertia",
-        description: "When a car stops suddenly, your body continues to move forward. Seatbelts provide the unbalanced force to stop your body's motion.",
-    },
-];
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Card, CardContent } from "@/components/ui/card";
 
 const Slide8 = () => {
+    const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
+
   return (
     <Slide>
-        <div className="w-full max-w-4xl space-y-6">
-            <h2 className="font-headline text-4xl font-bold mb-8 text-primary">First Law: Key Concepts</h2>
-            <Card className="bg-card/50 backdrop-blur-sm border-primary/20 w-full mb-6">
-                <CardHeader>
-                    <CardTitle className="text-accent">What is Inertia?</CardTitle>
-                </CardHeader>
-                <CardContent className="text-muted-foreground text-left">
-                    <p>Inertia is the resistance of any physical object to any change in its state of motion; this includes changes to its speed, direction, or state of rest. It is a fundamental concept of physics. In simple terms, it's an object's tendency to keep doing what it's doing.</p>
-                </CardContent>
-            </Card>
-            <div className="flex flex-col md:flex-row gap-6">
-                {examples.map((ex, i) => (
-                    <Card key={i} className="bg-card/50 backdrop-blur-sm border-primary/20 w-full flex-1">
-                        <CardHeader className="items-center gap-4">
-                            {ex.icon}
-                            <CardTitle className="text-accent">{ex.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent className="text-muted-foreground text-center">
-                            {ex.description}
-                        </CardContent>
-                    </Card>
-                ))}
+      <div className="w-full max-w-6xl space-y-8">
+        <h2 className="font-headline text-5xl font-bold text-accent text-glow">Newton's First Law (Law of Inertia)</h2>
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4 text-left">
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-xl">
+                        An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force.
+                    </CardContent>
+                </Card>
             </div>
+            {inertiaImage && (
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
+                    <Image
+                        src={inertiaImage.imageUrl}
+                        alt={inertiaImage.description}
+                        data-ai-hint={inertiaImage.imageHint}
+                        width={800}
+                        height={450}
+                        className="rounded-lg object-cover w-full"
+                    />
+                </Card>
+            )}
         </div>
+      </div>
     </Slide>
   );
 };

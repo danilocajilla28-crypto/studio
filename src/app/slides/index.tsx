@@ -15,6 +15,9 @@ import Slide14 from './slide-14';
 import Slide15 from './slide-15';
 import Slide16 from './slide-16';
 import Slide17 from './slide-17';
+import Slide18 from './slide-18';
+import Slide19 from './slide-19';
+import Slide20 from './slide-20';
 
 export const slides = [
   Slide1,
@@ -34,4 +37,7 @@ export const slides = [
   Slide15,
   Slide16,
   Slide17,
+  Slide18,
+  Slide19,
+  Slide20,
 ];

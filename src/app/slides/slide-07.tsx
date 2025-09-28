@@ -1,44 +1,28 @@
 import Slide from "@/components/motion-verse/slide";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PlayCircle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Star } from "lucide-react";
 
-const Slide7 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
-    const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
-    const videoUrl = "https://www.youtube.com/embed/x4AL25llVcU";
-
+const Slide7 = () => {
   return (
     <Slide>
-      <div className="w-full max-w-6xl space-y-8">
-        <h2 className="font-headline text-5xl font-bold text-primary text-glow">Newton's First Law (Law of Inertia)</h2>
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4 text-left">
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
-                    <CardContent className="p-6 text-muted-foreground leading-relaxed">
-                        An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force.
-                    </CardContent>
-                </Card>
-                <Button size="lg" className="bg-primary hover:bg-primary/80 text-primary-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
-                    <PlayCircle className="mr-2 h-6 w-6" />
-                    Watch the Tablecloth Trick
-                </Button>
-            </div>
-            {inertiaImage && (
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
-                    <Image
-                        src={inertiaImage.imageUrl}
-                        alt={inertiaImage.description}
-                        data-ai-hint={inertiaImage.imageHint}
-                        width={800}
-                        height={450}
-                        className="rounded-lg object-cover w-full"
-                    />
-                </Card>
-            )}
-        </div>
-      </div>
+      <Card className="w-full max-w-3xl bg-card/50 backdrop-blur-sm border-primary/20 text-left shadow-2xl shadow-primary/10">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                    <Star className="w-8 h-8 text-primary"/>
+                    <CardTitle className="text-3xl text-accent font-bold">ADDIE: Evaluation</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent className="space-y-6 text-muted-foreground text-lg">
+                <div>
+                    <h3 className="font-bold text-primary-foreground">Formative Assessment (during learning):</h3>
+                    <p>Short, interactive quizzes embedded throughout the module via Google Forms to check for understanding.</p>
+                </div>
+                <div>
+                    <h3 className="font-bold text-primary-foreground">Summative Assessment (end of module):</h3>
+                    <p>A final, comprehensive quiz on Kahoot! covering all three laws, with a mix of multiple-choice and problem-solving questions, and the submission of their Book Creator project.</p>
+                </div>
+            </CardContent>
+        </Card>
     </Slide>
   );
 };

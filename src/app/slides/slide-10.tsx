@@ -1,54 +1,38 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlayCircle } from "lucide-react";
 
-const steps = [
-    { 
-        title: "Solving for Force (F)",
-        problem: "A 10 kg object accelerates at 2 m/s². What is the force?",
-        solution: "F = m × a → F = 10 kg × 2 m/s² = 20 N"
-    },
-    { 
-        title: "Solving for Mass (m)",
-        problem: "A force of 50 N causes an object to accelerate at 5 m/s². What is its mass?",
-        solution: "m = F / a → m = 50 N / 5 m/s² = 10 kg"
-    },
-    { 
-        title: "Solving for Acceleration (a)",
-        problem: "A 25 kg object is pushed with a force of 100 N. What is its acceleration?",
-        solution: "a = F / m → a = 100 N / 25 kg = 4 m/s²"
-    },
-];
-
-const Slide10 = () => {
+const Slide10 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
+  const videoUrl = "https://www.youtube.com/watch?v=xzA6IBWUEDE";
   return (
     <Slide>
-        <div className="w-full max-w-6xl">
-            <h2 className="font-headline text-4xl font-bold mb-4 text-primary">Solving F=ma</h2>
-            <p className="text-muted-foreground mb-8">Step-by-step examples of how to solve for each variable.</p>
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-                {steps.map((step, index) => (
-                    <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 text-left h-full">
-                        <CardHeader>
-                            <CardTitle className="text-xl text-primary flex items-center gap-2">
-                                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold">{index + 1}</span>
-                                {step.title}
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <p className="text-muted-foreground"><span className="font-bold text-primary-foreground">Problem:</span> {step.problem}</p>
-                            <p className="text-primary font-bold bg-secondary p-3 rounded-md font-mono">{step.solution}</p>
-                        </CardContent>
-                    </Card>
-                ))}
+        <div className="w-full max-w-6xl text-center">
+            <h2 className="font-headline text-5xl font-bold text-accent text-glow mb-8">Newton's Second Law</h2>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="flex flex-col items-center justify-center p-8 bg-card/30 rounded-lg relative">
+                    <p className="font-mono text-7xl md:text-9xl font-black text-primary-foreground tracking-widest text-glow animate-subtle-float">
+                        F=ma
+                    </p>
+                     <svg width="150" height="50" className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 text-primary">
+                        <defs>
+                            <marker id="arrowhead-cyan" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" />
+                            </marker>
+                        </defs>
+                        <line x1="0" y1="25" x2="130" y2="25" stroke="currentColor" strokeWidth="4" markerEnd="url(#arrowhead-cyan)" />
+                    </svg>
+                </div>
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg space-y-4">
+                       <p>The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force.</p>
+                       <Button size="lg" className="bg-primary/80 hover:bg-primary text-primary-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
+                            <PlayCircle className="mr-2 h-6 w-6" />
+                            Watch F=ma Explained
+                        </Button>
+                    </CardContent>
+                </Card>
             </div>
-             <Button size="lg" className="bg-accent hover:bg-accent/80 text-accent-foreground" asChild>
-                <a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener noreferrer">
-                    <PlayCircle className="mr-2 h-6 w-6" />
-                    Launch Phet Simulation
-                </a>
-            </Button>
         </div>
     </Slide>
   );
