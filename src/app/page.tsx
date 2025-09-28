@@ -1,3 +1,137 @@
+"use client";
+
+import React, { useState, useMemo, useCallback } from "react";
+import { slides as slideComponents } from "./slides";
+import Background from "@/components/motion-verse/background";
+import Navigation from "@/components/motion-verse/navigation";
+import ProgressTracker from "@/components/motion-verse/progress-tracker";
+import { useToast } from "@/hooks/use-toast";
+import { adaptiveLearningPath } from "@/ai/flows/adaptive-learning-path";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
 export default function Home() {
-  return <></>;
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [showRecommendation, setShowRecommendation] = useState(false);
+  const [recommendation, setRecommendation] = useState({ nextSlide: 0, reasoning: '' });
+  const { toast } = useToast();
+
+  const totalSlides = useMemo(() => slideComponents.length, []);
+
+  const goToNextSlide = useCallback(() => {
+    setCurrentSlide((prev) => Math.min(prev + 1, totalSlides - 1));
+  }, [totalSlides]);
+
+  const goToPrevSlide = useCallback(() => {
+    setCurrentSlide((prev) => Math.max(prev - 1, 0));
+  }, []);
+
+  const goToSlide = useCallback((slideIndex: number) => {
+    if (slideIndex >= 0 && slideIndex < totalSlides) {
+      setCurrentSlide(slideIndex);
+    }
+  }, [totalSlides]);
+
+  const handleQuizCompletion = useCallback(async (performance: Record<string, any>) => {
+    try {
+      const performanceString = JSON.stringify(performance);
+      const performanceB64 = Buffer.from(performanceString).toString('base64');
+      const dataUri = `data:application/json;base64,${performanceB64}`;
+
+      toast({
+        title: "Analyzing your results...",
+        description: "Generating personalized learning path.",
+      });
+
+      const result = await adaptiveLearningPath({
+        studentId: 'student123',
+        currentSlide: 13, // Slide 14 is index 13
+        performanceData: dataUri,
+      });
+      
+      if (result && result.nextSlideRecommendation !== currentSlide + 1) {
+        setRecommendation({ nextSlide: result.nextSlideRecommendation - 1, reasoning: result.reasoning });
+        setShowRecommendation(true);
+      } else {
+        goToNextSlide();
+      }
+    } catch (error) {
+      console.error("Error with adaptive learning path:", error);
+      toast({
+        variant: "destructive",
+        title: "AI Error",
+        description: "Could not generate learning path. Continuing sequentially.",
+      });
+      goToNextSlide();
+    }
+  }, [currentSlide, goToNextSlide, toast]);
+
+  const slides = useMemo(() =>
+    slideComponents.map((SlideComponent, index) => {
+      const props: any = { key: index };
+      if (index === 13) { // Slide 14 is at index 13
+        props.onQuizComplete = handleQuizCompletion;
+      }
+      return <SlideComponent {...props} />;
+    }), [handleQuizCompletion]
+  );
+  
+  return (
+    <div className="relative w-full h-screen bg-background font-body overflow-hidden">
+      <Background />
+      <main className="relative z-10 w-full h-full">
+        <div
+          className="w-full h-full transition-transform duration-1000 ease-in-out"
+          style={{ transform: `translateY(-${currentSlide * 100}vh)` }}
+        >
+          {slides.map((slide, index) => (
+            <div key={index} id={`slide-${index + 1}`} className="w-full h-screen">
+              {slide}
+            </div>
+          ))}
+        </div>
+      </main>
+
+      <Navigation
+        currentSlide={currentSlide}
+        totalSlides={totalSlides}
+        onNext={goToNextSlide}
+        onPrev={goToPrevSlide}
+      />
+      <ProgressTracker currentSlide={currentSlide} totalSlides={totalSlides} />
+
+      <AlertDialog open={showRecommendation} onOpenChange={setShowRecommendation}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Personalized Learning Path Suggestion</AlertDialogTitle>
+            <AlertDialogDescription>
+              {recommendation.reasoning} We suggest you move to Slide {recommendation.nextSlide + 1}.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => {
+              setShowRecommendation(false);
+              goToNextSlide();
+            }}>
+              Continue Sequentially
+            </AlertDialogCancel>
+            <AlertDialogAction onClick={() => {
+              goToSlide(recommendation.nextSlide);
+              setShowRecommendation(false);
+            }}>
+              Go to Suggested Slide
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
 }
