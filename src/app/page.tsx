@@ -91,11 +91,11 @@ export default function Home() {
 
   const slides = useMemo(() =>
     slideComponents.map((SlideComponent, index) => {
-      const props: any = { key: index, onPlayVideo: openVideo };
+      const props: any = { onPlayVideo: openVideo };
       if (index === 13) { // Slide 14 is at index 13
         props.onQuizComplete = handleQuizCompletion;
       }
-      return <SlideComponent {...props} />;
+      return <SlideComponent key={index} {...props} />;
     }), [handleQuizCompletion]
   );
   
