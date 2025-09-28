@@ -19,7 +19,7 @@ const Slide20 = () => {
   return (
     <Slide>
       <div className="w-full max-w-6xl h-full flex flex-col pt-16">
-        <div className="grid lg:grid-cols-2 gap-8 flex-grow">
+        <div className="grid lg:grid-cols-2 gap-8 flex-grow min-h-0">
             <div className="flex flex-col gap-4">
                 <h2 className="font-headline text-4xl font-bold text-accent text-left">Summary</h2>
                 <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left flex-grow flex flex-col">
@@ -28,9 +28,9 @@ const Slide20 = () => {
                     </CardContent>
                 </Card>
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 min-h-0">
                 <h2 className="font-headline text-4xl font-bold text-primary text-left">References</h2>
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 flex-grow">
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 flex-grow min-h-0">
                     <ScrollArea className="h-full">
                         <CardContent className="p-6">
                             <div className="grid grid-cols-1 gap-4">
