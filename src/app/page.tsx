@@ -27,6 +27,7 @@ import {
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [previousSlide, setPreviousSlide] = useState<number | null>(null);
   const [showRecommendation, setShowRecommendation] = useState(false);
   const [recommendation, setRecommendation] = useState({ nextSlide: 0, reasoning: '' });
   const { toast } = useToast();
@@ -38,25 +39,30 @@ export default function Home() {
   const totalSlides = useMemo(() => slideComponents.length, []);
 
   const goToNextSlide = useCallback(() => {
+    setPreviousSlide(currentSlide);
     setCurrentSlide((prev) => {
       const nextSlide = Math.min(prev + 1, totalSlides - 1);
       if (nextSlide !== prev) playTransitionSound();
       return nextSlide;
     });
-  }, [totalSlides, playTransitionSound]);
+  }, [totalSlides, playTransitionSound, currentSlide]);
 
   const goToPrevSlide = useCallback(() => {
+    setPreviousSlide(currentSlide);
     setCurrentSlide((prev) => {
       const prevSlide = Math.max(prev - 1, 0);
       if (prevSlide !== prev) playTransitionSound();
       return prevSlide;
     });
-  }, [playTransitionSound]);
+  }, [playTransitionSound, currentSlide]);
 
   const goToSlide = useCallback((slideIndex: number) => {
     if (slideIndex >= 0 && slideIndex < totalSlides) {
-      if (slideIndex !== currentSlide) playTransitionSound();
-      setCurrentSlide(slideIndex);
+      if (slideIndex !== currentSlide) {
+        setPreviousSlide(currentSlide);
+        playTransitionSound();
+        setCurrentSlide(slideIndex);
+      }
     }
   }, [totalSlides, currentSlide, playTransitionSound]);
 
@@ -127,7 +133,7 @@ export default function Home() {
         props.onQuizComplete = handleQuizCompletion;
       }
       return <SlideComponent key={index} {...props} />;
-    }), [currentSlide, handleQuizCompletion, playInteractionSound]
+    }), [currentSlide, handleQuizCompletion, playInteractionSound, openVideo]
   );
   
   return (
@@ -135,16 +141,21 @@ export default function Home() {
       <Background currentSlide={currentSlide} />
       <main className="relative z-10 flex items-center justify-center w-full h-full p-4 md:p-8">
         <div className="relative w-full h-full max-w-[80vw] max-h-[80vh] aspect-[16/9] bg-card/50 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
-          <div
-            className="w-full h-full flex transition-transform duration-700 ease-in-out"
-            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-          >
-            {slides.map((slide, index) => (
-              <div key={index} id={`slide-${index + 1}`} className="w-full h-full flex-shrink-0">
+          {slides.map((slide, index) => (
+              <div
+                key={index}
+                id={`slide-${index + 1}`}
+                className={`slide-view ${
+                  index === currentSlide
+                    ? 'active'
+                    : index === previousSlide
+                    ? 'exit'
+                    : 'inactive'
+                }`}
+              >
                 {slide}
               </div>
             ))}
-          </div>
         </div>
       </main>
 
