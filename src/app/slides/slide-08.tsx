@@ -25,7 +25,8 @@ const Slide8 = () => {
                             src={inertiaImage.imageUrl}
                             alt={inertiaImage.description}
                             data-ai-hint={inertiaImage.imageHint}
-                            fill
+                            width={640}
+                            height={360}
                             className="rounded-lg object-contain"
                         />
                     </div>

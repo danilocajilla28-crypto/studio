@@ -27,7 +27,8 @@ const Slide16 = () => {
                             src={kahootImage.imageUrl}
                             alt={kahootImage.description}
                             data-ai-hint={kahootImage.imageHint}
-                            fill
+                            width={500}
+                            height={281}
                             className="rounded-lg object-contain"
                         />
                     </div>

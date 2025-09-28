@@ -1,5 +1,4 @@
 import Slide from "@/components/motion-verse/slide";
-import { AppleIcon } from "@/components/motion-verse/icons";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
