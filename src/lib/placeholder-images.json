@@ -32,9 +32,9 @@
     },
     {
       "id": "kahoot-logo",
-      "description": "The official logo for the Kahoot! learning platform",
-      "imageUrl": "https://images.unsplash.com/photo-1618044732159-17792caf3458?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrYWhvb3R8ZW58MHx8fHwxNzU5MDgzMDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "kahoot logo"
+      "description": "An image representing an assessment or quiz.",
+      "imageUrl": "https://images.unsplash.com/photo-1528716321680-815a8cdb8cbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMnx8YXNzZXNzbWVudHxlbnwwfHx8fDE3NTkwODE2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "assessment quiz"
     }
   ]
 }
