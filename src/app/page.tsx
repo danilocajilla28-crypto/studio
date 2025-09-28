@@ -192,7 +192,7 @@ export default function Home() {
     <div className="relative w-full h-screen font-body overflow-hidden">
       <Background currentSlide={currentSlide} />
       <main className="relative z-10 flex items-center justify-center w-full h-full p-4 md:p-8">
-        <div className="relative w-full h-full max-w-[80vw] max-h-[80vh] aspect-[16/9] bg-card/50 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
+        <div className="relative w-full h-full max-w-[80vw] max-h-[80vh] aspect-[16/6] bg-card/50 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
           {slides.map((slide, index) => {
               let animationClass = 'inactive';
               if (index === currentSlide) {
