@@ -1,24 +1,9 @@
 import Slide from "@/components/motion-verse/slide";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const Slide1 = () => {
-  const newtonImage = PlaceHolderImages.find(img => img.id === 'newton-apple-tree');
   return (
     <Slide className="justify-center text-center">
       <div className="relative flex flex-col items-center">
-        {newtonImage && (
-          <div className="absolute -top-12 -translate-y-full w-48 h-48">
-            <Image
-              src={newtonImage.imageUrl}
-              alt={newtonImage.description}
-              data-ai-hint={newtonImage.imageHint}
-              width={192}
-              height={192}
-              className="object-contain animate-fall"
-            />
-          </div>
-        )}
         <h1 className="font-headline text-5xl md:text-7xl font-extrabold mb-4 text-accent text-glow animate-subtle-float">
           Beyond the Apple: Mastering the Laws of Motion
         </h1>
