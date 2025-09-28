@@ -7,16 +7,16 @@
       "imageHint": "tree silhouette"
     },
     {
-      "id": "newton-graphic",
-      "description": "A stylized graphic of Isaac Newton and an apple",
-      "imageUrl": "https://images.unsplash.com/photo-1705657008654-99e2ee9db79e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpc2FhYyUyMG5ld3RvbnxlbnwwfHx8fDE3NTkwNjU0NDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "isaac newton"
+      "id": "newton-portrait",
+      "description": "A portrait of Isaac Newton",
+      "imageUrl": "https://images.unsplash.com/photo-1641892399223-9594f8774291?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpc2FhYyUyMG5ld3RvbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MDM3ODgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "isaac newton portrait"
     },
     {
       "id": "inertia-diagram",
       "description": "Diagram illustrating the concept of inertia with a car coming to a sudden stop",
-      "imageUrl": "https://images.unsplash.com/photo-1551434678-e076c223a692?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmZvZ3JhcGhpY3xlbnwwfHx8fDE3NTk4OTA5NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "infographic physics"
+      "imageUrl": "https://images.unsplash.com/photo-1603569532993-8404a52b89fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhc3Ryb25hdXQlMjBmbG9hdGluZ3xlbnwwfHx8fDE3NjAzNzkyMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "astronaut floating"
     },
     {
       "id": "rocket-launch",
@@ -27,7 +27,7 @@
     {
       "id": "person-pushing-wall",
       "description": "A person pushing against a wall, demonstrating action-reaction",
-      "imageUrl": "https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwdXNoaW5nJTIwd2FsbHxlbnwwfHx8fDE3NTk4OTA5ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1589923188902-c2c0199743c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwdXNoaW5nJTIwd2FsbHxlbnwwfHx8fDE3NjAzNzk0MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pushing wall"
     },
     {
