@@ -22,8 +22,8 @@ const Slide20 = () => {
         <div className="grid lg:grid-cols-2 gap-8 flex-grow overflow-hidden">
             <div className="flex flex-col gap-4">
                 <h2 className="font-headline text-4xl font-bold text-accent text-left">Summary</h2>
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left flex-grow">
-                    <CardContent className="p-6 text-muted-foreground leading-relaxed">
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left flex-grow flex flex-col">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed flex-grow flex items-center">
                         <p>This e-module has provided an in-depth exploration of Newton's Three Laws of Motion. We learned that the first law, inertia, describes an object's tendency to resist changes in its state of motion. The second law, F=ma, provides a mathematical relationship between force, mass, and acceleration. Finally, the third law states that for every action, there is an equal and opposite reaction. These laws are not just abstract concepts but are fundamental principles that govern our everyday physical world.</p>
                     </CardContent>
                 </Card>

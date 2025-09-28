@@ -1,17 +1,15 @@
 import Slide from "@/components/motion-verse/slide";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, AlertTriangle, Computer } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 const Slide4 = () => {
   return (
     <Slide>
-      <Card className="w-full max-w-3xl bg-card/50 backdrop-blur-sm border-primary/20 text-left shadow-2xl shadow-primary/10 overflow-hidden">
+      <Card className="w-full max-w-3xl bg-card/50 backdrop-blur-sm border-primary/20 text-left shadow-2xl shadow-primary/10 flex flex-col">
         <CardHeader>
           <CardTitle className="text-3xl text-accent font-bold">ADDIE: Analysis</CardTitle>
         </CardHeader>
-        <ScrollArea className="h-[50vh]">
-          <CardContent className="space-y-6 text-muted-foreground text-lg p-6">
+          <CardContent className="space-y-6 text-muted-foreground text-lg p-6 flex-grow">
             <div className="flex items-start gap-4">
               <Users className="w-8 h-8 text-primary mt-1 flex-shrink-0" />
               <div>
@@ -34,7 +32,6 @@ const Slide4 = () => {
               </div>
             </div>
           </CardContent>
-        </ScrollArea>
       </Card>
     </Slide>
   );
