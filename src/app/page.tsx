@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import pptxgen from "pptxgenjs";
-import { slideComponents } from "./slides";
+import { slides as slideComponents } from "./slides";
 import { slideData } from "./slides/slide-data";
 import Background from "@/components/motion-verse/background";
 import Navigation from "@/components/motion-verse/navigation";
