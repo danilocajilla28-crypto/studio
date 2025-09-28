@@ -27,8 +27,8 @@
     {
       "id": "rocket-launch-diagram",
       "description": "A rocket launching into space, demonstrating action-reaction forces.",
-      "imageUrl": "https://storage.googleapis.com/stey-public/rocket-action-reaction-forces.png",
-      "imageHint": "rocket diagram"
+      "imageUrl": "https://images.unsplash.com/photo-1541185934-01b600ea069c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2NrZXQgbGF1bmNofGVufDB8fHx8MTc1OTA4MjEwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rocket launch"
     },
     {
       "id": "kahoot-logo",
