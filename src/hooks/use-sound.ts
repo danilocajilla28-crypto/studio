@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 // A browser can block autoplay if the user hasn't interacted with the page yet.
 // We keep a global flag to know if we can play sounds.
@@ -16,13 +16,13 @@ if (typeof window !== 'undefined') {
 }
 
 export const useSound = (soundUrl: string, volume: number = 0.5) => {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     // We create the audio element once and reuse it.
-    const audio = new Audio(soundUrl);
-    audio.volume = volume;
-    audioRef.current = audio;
+    const audioInstance = new Audio(soundUrl);
+    audioInstance.volume = volume;
+    setAudio(audioInstance);
   }, [soundUrl, volume]);
 
   const play = useCallback(() => {
@@ -31,14 +31,14 @@ export const useSound = (soundUrl: string, volume: number = 0.5) => {
       return;
     }
     
-    if (audioRef.current) {
+    if (audio) {
       // Play from the beginning
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(error => {
+      audio.currentTime = 0;
+      audio.play().catch(error => {
         console.warn("Sound play was prevented:", error);
       });
     }
-  }, []);
+  }, [audio]);
 
   return play;
 };

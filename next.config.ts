@@ -49,8 +49,8 @@ const nextConfig: NextConfig = {
         loader: 'file-loader',
         options: {
           name: '[name].[ext]',
-          publicPath: '/_next/static/sounds/',
-          outputPath: 'static/sounds/',
+          publicPath: '/', // Serve from the root
+          outputPath: 'sounds/', // Output to public/sounds
         },
       },
     });
