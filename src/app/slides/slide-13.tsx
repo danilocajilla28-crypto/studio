@@ -34,13 +34,12 @@ const Slide13 = ({ onPlayVideo, isVisible }: { onPlayVideo: (url:string) => void
             </div>
           </div>
           {actionReactionImage && (
-            <div className={`relative w-full aspect-video animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{animationDelay: '0.5s'}}>
+            <div className={`relative w-full aspect-square max-w-sm mx-auto animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{animationDelay: '0.5s'}}>
               <Image
                 src={actionReactionImage.imageUrl}
                 alt={actionReactionImage.description}
                 data-ai-hint={actionReactionImage.imageHint}
-                width={500}
-                height={281}
+                fill
                 className="object-contain"
               />
             </div>

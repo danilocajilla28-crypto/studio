@@ -26,8 +26,7 @@ const Slide19 = ({ isVisible }: { isVisible: boolean }) => {
                             src={kahootImage.imageUrl}
                             alt={kahootImage.description}
                             data-ai-hint={kahootImage.imageHint}
-                            width={500}
-                            height={281}
+                            fill
                             className="rounded-lg object-contain"
                         />
                     </div>
