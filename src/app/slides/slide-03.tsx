@@ -32,7 +32,7 @@ const Slide3 = () => {
                     <CardHeader className="items-center">
                         <div className="relative p-4 bg-primary/20 rounded-full border-2 border-primary mb-4">
                             {obj.icon}
-                            <AppleIcon className="w-5 h-5 text-thematic-green absolute -bottom-1 -right-1" />
+                            <AppleIcon className="w-6 h-6 text-thematic-green absolute -bottom-2 -right-2" />
                         </div>
                         <CardTitle className="text-2xl font-bold text-primary">{obj.title}</CardTitle>
                     </CardHeader>
