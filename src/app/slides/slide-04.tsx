@@ -9,7 +9,7 @@ const Slide4 = () => {
         <CardHeader>
           <CardTitle className="text-3xl text-accent font-bold">ADDIE: Analysis</CardTitle>
         </CardHeader>
-          <CardContent className="space-y-6 text-muted-foreground text-lg p-6 flex-grow">
+          <CardContent className="space-y-6 text-muted-foreground text-lg p-6">
             <div className="flex items-start gap-4">
               <Users className="w-8 h-8 text-primary mt-1 flex-shrink-0" />
               <div>

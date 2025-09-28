@@ -15,7 +15,7 @@ const Slide5 = () => {
                 <CardTitle className="text-2xl text-primary font-bold">Design</CardTitle>
               </div>
             </CardHeader>
-              <CardContent className="space-y-4 text-muted-foreground p-6 flex-grow">
+              <CardContent className="space-y-4 text-muted-foreground p-6">
                 <div>
                   <h4 className="font-bold text-primary-foreground">Instructional Strategies:</h4>
                   <p>Direct instruction through text and videos, interactive activities, and problem-based learning.</p>
@@ -38,7 +38,7 @@ const Slide5 = () => {
                 <CardTitle className="text-2xl text-primary font-bold">Development</CardTitle>
               </div>
             </CardHeader>
-              <CardContent className="space-y-4 text-muted-foreground p-6 flex-grow">
+              <CardContent className="space-y-4 text-muted-foreground p-6">
                 <div>
                   <h4 className="font-bold text-primary-foreground">Materials to be Created:</h4>
                   <p>An interactive presentation using Canva; A set of practice problems and an assessment quiz on Google Forms and Kahoot; Short, animated videos created for each law of motion.</p>

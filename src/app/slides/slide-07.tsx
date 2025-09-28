@@ -12,7 +12,7 @@ const Slide7 = () => {
             <CardTitle className="text-3xl text-accent font-bold">ADDIE: Evaluation</CardTitle>
           </div>
         </CardHeader>
-          <CardContent className="space-y-6 text-muted-foreground text-lg p-6 flex-grow">
+          <CardContent className="space-y-6 text-muted-foreground text-lg p-6">
             <div>
               <h3 className="font-bold text-primary-foreground">Formative Assessment (during learning):</h3>
               <p>Short, interactive quizzes embedded throughout the module via Google Forms to check for understanding.</p>

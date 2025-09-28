@@ -12,7 +12,7 @@ const Slide6 = () => {
             <CardTitle className="text-3xl text-accent font-bold">ADDIE: Implementation</CardTitle>
           </div>
         </CardHeader>
-          <CardContent className="space-y-6 text-muted-foreground text-lg p-6 flex-grow">
+          <CardContent className="space-y-6 text-muted-foreground text-lg p-6">
             <div>
               <h3 className="font-bold text-primary-foreground">How will the e-module be delivered?</h3>
               <p>The e-module will be delivered as a PDF file with embedded QR codes and links, suitable for Google Classroom or other online platforms.</p>
