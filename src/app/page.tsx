@@ -6,6 +6,7 @@ import Background from "@/components/motion-verse/background";
 import Navigation from "@/components/motion-verse/navigation";
 import ProgressTracker from "@/components/motion-verse/progress-tracker";
 import { useToast } from "@/hooks/use-toast";
+import { useSound } from "@/hooks/use-sound";
 import { adaptiveLearningPath } from "@/ai/flows/adaptive-learning-path";
 import {
   AlertDialog,
@@ -30,22 +31,34 @@ export default function Home() {
   const [recommendation, setRecommendation] = useState({ nextSlide: 0, reasoning: '' });
   const { toast } = useToast();
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  
+  const playTransitionSound = useSound("/sounds/swoosh.mp3");
+  const playInteractionSound = useSound("/sounds/click.mp3");
 
   const totalSlides = useMemo(() => slideComponents.length, []);
 
   const goToNextSlide = useCallback(() => {
-    setCurrentSlide((prev) => Math.min(prev + 1, totalSlides - 1));
-  }, [totalSlides]);
+    setCurrentSlide((prev) => {
+      const nextSlide = Math.min(prev + 1, totalSlides - 1);
+      if (nextSlide !== prev) playTransitionSound();
+      return nextSlide;
+    });
+  }, [totalSlides, playTransitionSound]);
 
   const goToPrevSlide = useCallback(() => {
-    setCurrentSlide((prev) => Math.max(prev - 1, 0));
-  }, []);
+    setCurrentSlide((prev) => {
+      const prevSlide = Math.max(prev - 1, 0);
+      if (prevSlide !== prev) playTransitionSound();
+      return prevSlide;
+    });
+  }, [playTransitionSound]);
 
   const goToSlide = useCallback((slideIndex: number) => {
     if (slideIndex >= 0 && slideIndex < totalSlides) {
+      if (slideIndex !== currentSlide) playTransitionSound();
       setCurrentSlide(slideIndex);
     }
-  }, [totalSlides]);
+  }, [totalSlides, currentSlide, playTransitionSound]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -98,6 +111,7 @@ export default function Home() {
   }, [currentSlide, goToNextSlide, toast]);
 
   const openVideo = (url: string) => {
+    playInteractionSound();
     setVideoUrl(url);
   };
 
@@ -113,7 +127,7 @@ export default function Home() {
         props.onQuizComplete = handleQuizCompletion;
       }
       return <SlideComponent key={index} {...props} />;
-    }), [currentSlide, handleQuizCompletion]
+    }), [currentSlide, handleQuizCompletion, playInteractionSound]
   );
   
   return (
