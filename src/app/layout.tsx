@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { Montserrat } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
 export const metadata: Metadata = {
   title: 'MotionVerse',
   description: "Beyond the Apple: Mastering the Laws of Motion",
 };
 
-const montserrat = Montserrat({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '700', '900'],
-  variable: '--font-montserrat',
+  variable: '--font-inter',
 });
 
 export default function RootLayout({
@@ -20,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${montserrat.variable}`}>
+    <html lang="en" className={`dark ${inter.variable}`}>
       <body className="font-body antialiased">
         {children}
         <Toaster />
