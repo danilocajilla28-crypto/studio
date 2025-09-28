@@ -12,7 +12,7 @@ const references = [
   { title: "The Physics Classroom: Newton's laws", url: "https://www.physicsclassroom.com/class/newtlaws" },
   { title: "OpenStax: University Physics Volume 1", url: "https://openstax.org/books/university-physics-volume-1/pages/5-introduction" },
   { title: "Canva for Education", url: "https://www.canva.com/education/" },
-  { title: "YouTube", url: "https://www.youtube.com/" },
+  { title: "Veritasium: The Original Double Slit Experiment", url: "https://www.youtube.com/watch?v=Iuv6hY6zsd0" },
 ];
 
 const Slide17 = () => {

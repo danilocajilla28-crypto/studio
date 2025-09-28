@@ -1,21 +1,26 @@
 import Slide from "@/components/motion-verse/slide";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Mic, FlaskConical } from "lucide-react";
+import { Mic, FlaskConical, Upload, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const activities = [
     {
         icon: <Mic className="w-10 h-10 text-primary" />,
         title: "Activity 1: Podcast a Law",
-        task: "Using Audacity, record a short (1-2 minute) podcast episode explaining either Newton's First or Third Law of Motion with a real-world example.",
-        deliverable: "An MP3 file of your podcast.",
-        link: "https://www.audacityteam.org/download/"
+        task: "Using Audacity, record a simple, 2-3 minute podcast explaining Newton's First and Third Laws of Motion with real-life examples.",
+        deliverable: "An audio file of the podcast.",
+        link: "https://drive.google.com/drive/folders/1YgEelb6FkybT7HHzMOZiowXh-Yft0vsu?usp=sharing",
+        buttonText: "Upload Here",
+        buttonIcon: <Upload className="mr-2 h-5 w-5" />
     },
     {
         icon: <FlaskConical className="w-10 h-10 text-primary" />,
         title: "Activity 2: Second Law Virtual Lab",
-        task: "Use the Phet simulation to gather data. Investigate how changing force affects acceleration (at constant mass) and how changing mass affects acceleration (at constant force).",
-        deliverable: "A brief summary of your findings with supporting data.",
-        link: "https://phet.colorado.edu/en/simulations/forces-and-motion-basics"
+        task: "Access a Phet simulation to apply Newton's Second Law, record your observations, and solve for acceleration.",
+        deliverable: "A screenshot or digital document with recorded data and calculations.",
+        link: "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html",
+        buttonText: "Open Virtual Lab",
+        buttonIcon: <ExternalLink className="mr-2 h-5 w-5" />
     }
 ];
 
@@ -26,26 +31,32 @@ const Slide13 = () => {
         <h2 className="font-headline text-4xl font-bold mb-8 text-primary">Learning Activities</h2>
         <div className="flex flex-col md:flex-row gap-8">
             {activities.map((activity, index) => (
-                <a key={index} href={activity.link} target="_blank" rel="noopener noreferrer" className="flex-1 group">
-                    <Card className="h-full bg-card/50 backdrop-blur-sm border-primary/20 text-left group-hover:border-accent transition-colors">
-                        <CardHeader>
-                            <div className="flex items-center gap-4">
-                                {activity.icon}
-                                <CardTitle className="text-2xl text-accent group-hover:text-primary transition-colors">{activity.title}</CardTitle>
-                            </div>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div>
-                                <h4 className="font-bold text-primary-foreground">Task:</h4>
-                                <p className="text-muted-foreground">{activity.task}</p>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-primary-foreground">Deliverable:</h4>
-                                <p className="text-muted-foreground">{activity.deliverable}</p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </a>
+                <Card key={index} className="flex-1 bg-card/50 backdrop-blur-sm border-primary/20 text-left flex flex-col">
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                            {activity.icon}
+                            <CardTitle className="text-2xl text-accent">{activity.title}</CardTitle>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4 flex-grow">
+                        <div>
+                            <h4 className="font-bold text-primary-foreground">Task:</h4>
+                            <p className="text-muted-foreground">{activity.task}</p>
+                        </div>
+                        <div>
+                            <h4 className="font-bold text-primary-foreground">Deliverable:</h4>
+                            <p className="text-muted-foreground">{activity.deliverable}</p>
+                        </div>
+                    </CardContent>
+                    <div className="p-6 pt-0">
+                         <Button className="w-full bg-primary hover:bg-primary/80" asChild>
+                            <a href={activity.link} target="_blank" rel="noopener noreferrer">
+                                {activity.buttonIcon}
+                                {activity.buttonText}
+                            </a>
+                        </Button>
+                    </div>
+                </Card>
             ))}
         </div>
       </div>

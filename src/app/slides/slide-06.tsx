@@ -15,9 +15,9 @@ const Slide6 = () => {
                     <CardTitle className="text-2xl text-primary font-bold">Implementation</CardTitle>
                 </div>
             </CardHeader>
-            <CardContent className="space-y-2 text-muted-foreground">
-              <p><span className="font-bold text-primary-foreground">Delivery:</span> PDF file with embedded QR codes and links, suitable for Google Classroom.</p>
-              <p><span className="font-bold text-primary-foreground">Access:</span> Learners use a smartphone/tablet to scan QR codes or click links.</p>
+            <CardContent className="space-y-4 text-muted-foreground">
+              <p><span className="font-bold text-primary-foreground">Delivery:</span> The e-module will be delivered as a PDF file with embedded QR codes and links, suitable for Google Classroom or other online platforms.</p>
+              <p><span className="font-bold text-primary-foreground">Access:</span> Learners will use a smartphone or tablet to scan QR codes or click on links within the PDF, which will direct them to the external interactive activities.</p>
             </CardContent>
           </Card>
 
@@ -28,9 +28,9 @@ const Slide6 = () => {
                     <CardTitle className="text-2xl text-primary font-bold">Evaluation</CardTitle>
                 </div>
             </CardHeader>
-            <CardContent className="space-y-2 text-muted-foreground">
-              <p><span className="font-bold text-primary-foreground">Formative Assessment:</span> Short, interactive quizzes embedded throughout via Google Forms.</p>
-              <p><span className="font-bold text-primary-foreground">Summative Assessment:</span> A final, comprehensive quiz on Kahoot! and the submission of their Book Creator project.</p>
+            <CardContent className="space-y-4 text-muted-foreground">
+              <p><span className="font-bold text-primary-foreground">Formative Assessment:</span> Short, interactive quizzes embedded throughout the module via Google Forms to check for understanding.</p>
+              <p><span className="font-bold text-primary-foreground">Summative Assessment:</span> A final, comprehensive quiz on Kahoot! covering all three laws, with a mix of multiple-choice and problem-solving questions, and the submission of their Book Creator project.</p>
             </CardContent>
           </Card>
         </div>

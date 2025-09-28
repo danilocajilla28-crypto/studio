@@ -1,20 +1,27 @@
 import Slide from "@/components/motion-verse/slide";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PlayCircle } from "lucide-react";
 
-const Slide9 = () => {
+const Slide9 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
+  const videoUrl = "https://www.youtube.com/embed/xzA6IBWUEDE";
   return (
     <Slide>
         <div className="w-full max-w-6xl text-center">
             <h2 className="font-headline text-5xl font-bold text-primary text-glow mb-8">Newton's Second Law</h2>
             <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div className="flex items-center justify-center p-8 bg-card/30 rounded-lg">
+                <div className="flex flex-col items-center justify-center p-8 bg-card/30 rounded-lg">
                     <p className="font-mono text-7xl md:text-9xl font-black text-primary-foreground tracking-widest text-glow animate-subtle-float">
                         F=ma
                     </p>
                 </div>
                 <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
-                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg">
-                       The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force. This fundamental relationship is encapsulated in the famous equation, Force equals Mass times Acceleration.
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg space-y-4">
+                       <p>The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force.</p>
+                       <Button size="lg" className="bg-primary/80 hover:bg-primary text-primary-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
+                            <PlayCircle className="mr-2 h-6 w-6" />
+                            Watch F=ma Explained
+                        </Button>
                     </CardContent>
                 </Card>
             </div>

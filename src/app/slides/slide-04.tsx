@@ -24,15 +24,15 @@ const Slide4 = () => {
             <CardContent className="space-y-4 text-muted-foreground">
                 <div className="flex items-start gap-3">
                     <Users className="w-6 h-6 text-primary mt-1 flex-shrink-0"/>
-                    <p><span className="font-bold text-primary-foreground">Target Learners:</span> Grade 9 students.</p>
+                    <p><span className="font-bold text-primary-foreground">Target Learners:</span> Grade 9 students, aged 14-15.</p>
                 </div>
                 <div className="flex items-start gap-3">
                     <AlertTriangle className="w-6 h-6 text-primary mt-1 flex-shrink-0"/>
-                    <p><span className="font-bold text-primary-foreground">Prior Knowledge/Gaps:</span> Expected to have basic understanding of force, mass, and acceleration, but may struggle with application.</p>
+                    <p><span className="font-bold text-primary-foreground">Prior Knowledge/Gaps:</span> Students are expected to have a basic understanding of force, mass, and acceleration, but may struggle with applying abstract concepts to concrete problems.</p>
                 </div>
                 <div className="flex items-start gap-3">
                     <Computer className="w-6 h-6 text-primary mt-1 flex-shrink-0"/>
-                    <p><span className="font-bold text-primary-foreground">Learning Context/Delivery Mode:</span> Self-paced, asynchronous learning via digital platform.</p>
+                    <p><span className="font-bold text-primary-foreground">Learning Context/Delivery Mode:</span> The e-module will be designed for self-paced, asynchronous learning, accessible via a digital platform.</p>
                 </div>
             </CardContent>
         </Card>
