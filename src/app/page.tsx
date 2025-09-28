@@ -149,12 +149,12 @@ export default function Home() {
       </AlertDialog>
 
       <Dialog open={!!videoUrl} onOpenChange={(open) => !open && closeVideo()}>
-        <DialogContent className="max-w-4xl">
-          <DialogHeader className="mb-4">
+        <DialogContent className="max-w-4xl w-full">
+          <DialogHeader>
             <DialogTitle>Video Demonstration</DialogTitle>
           </DialogHeader>
           {videoUrl && (
-            <div className="aspect-video rounded-lg overflow-hidden">
+            <div className="aspect-video">
               <iframe
                 width="100%"
                 height="100%"

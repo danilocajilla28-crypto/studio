@@ -29,7 +29,7 @@ const Slide2 = () => {
           <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
             <CardContent className="p-6 text-muted-foreground leading-relaxed">
               <p>
-                Newton&apos;s Laws of Motion are foundational principles in physics that describe the relationship between an object and the forces acting upon it, as well as the object&apos;s motion in response to those forces. Understanding these laws is crucial for comprehending the physical world and is a core component of the Grade 9 Science curriculum. This e-module aims to simplify these complex concepts using multimedia and interactive elements to provide a more engaging and effective learning experience. By exploring the laws through relatable examples and hands-on activities, learners will develop a strong conceptual understanding that can be applied to real-life situations, from playing sports to driving a car.
+                Newton's Laws of Motion are foundational principles in physics that describe the relationship between an object and the forces acting upon it, as well as the object's motion in response to those forces. Understanding these laws is crucial for comprehending the physical world and is a core component of the Grade 9 Science curriculum. This e-module aims to simplify these complex concepts using multimedia and interactive elements to provide a more engaging and effective learning experience. By exploring the laws through relatable examples and hands-on activities, learners will develop a strong conceptual understanding that can be applied to real-life situations, from playing sports to driving a car.
               </p>
             </CardContent>
           </Card>

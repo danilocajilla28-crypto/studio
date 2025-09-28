@@ -1,21 +1,24 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookCopy } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
 const Slide9 = () => {
   return (
     <Slide>
-      <Card className="w-full max-w-2xl bg-card/50 backdrop-blur-sm border-primary/20 shadow-2xl shadow-primary/10 animate-subtle-float">
-        <CardHeader className="items-center">
-            <div className="p-4 bg-primary/20 rounded-full border-2 border-primary mb-4">
-                <BookCopy className="w-12 h-12 text-primary" />
+        <div className="w-full max-w-6xl text-center">
+            <h2 className="font-headline text-5xl font-bold text-primary text-glow mb-8">Newton's Second Law</h2>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="flex items-center justify-center p-8 bg-card/30 rounded-lg">
+                    <p className="font-mono text-7xl md:text-9xl font-black text-primary-foreground tracking-widest text-glow animate-subtle-float">
+                        F=ma
+                    </p>
+                </div>
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg">
+                       The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force. This fundamental relationship is encapsulated in the famous equation, Force equals Mass times Acceleration.
+                    </CardContent>
+                </Card>
             </div>
-          <CardTitle className="text-4xl font-bold text-accent">Lesson Content</CardTitle>
-        </CardHeader>
-        <CardContent className="text-center text-xl text-muted-foreground">
-          <p>We will now dive into the core concepts of Newton's Laws of Motion. Prepare for an interactive journey!</p>
-        </CardContent>
-      </Card>
+        </div>
     </Slide>
   );
 };

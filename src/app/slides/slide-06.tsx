@@ -1,42 +1,38 @@
 import Slide from "@/components/motion-verse/slide";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PlayCircle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Rocket, Star } from "lucide-react";
 
-const Slide6 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
-    const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
-    const videoUrl = "https://www.youtube.com/embed/1xZzS_Y-w-s";
-
+const Slide6 = () => {
   return (
     <Slide>
       <div className="w-full max-w-6xl space-y-8">
-        <h2 className="font-headline text-5xl font-bold text-primary text-glow">Newton&apos;s First Law (Law of Inertia)</h2>
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-4 text-left">
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
-                    <CardContent className="p-6 text-muted-foreground leading-relaxed">
-                        An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force. This tendency to resist changes in a state of motion is inertia.
-                    </CardContent>
-                </Card>
-                <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
-                    <PlayCircle className="mr-2 h-6 w-6" />
-                    Watch a Demonstration
-                </Button>
-            </div>
-            {inertiaImage && (
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
-                    <Image
-                        src={inertiaImage.imageUrl}
-                        alt={inertiaImage.description}
-                        data-ai-hint={inertiaImage.imageHint}
-                        width={800}
-                        height={400}
-                        className="rounded-lg object-cover w-full"
-                    />
-                </Card>
-            )}
+        <h2 className="font-headline text-4xl font-bold text-primary text-glow">ADDIE Model Plan</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                    <Rocket className="w-8 h-8 text-primary"/>
+                    <CardTitle className="text-2xl text-primary font-bold">Implementation</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent className="space-y-2 text-muted-foreground">
+              <p><span className="font-bold text-primary-foreground">Delivery:</span> PDF file with embedded QR codes and links, suitable for Google Classroom.</p>
+              <p><span className="font-bold text-primary-foreground">Access:</span> Learners use a smartphone/tablet to scan QR codes or click links.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
+            <CardHeader>
+                <div className="flex items-center gap-4">
+                    <Star className="w-8 h-8 text-primary"/>
+                    <CardTitle className="text-2xl text-primary font-bold">Evaluation</CardTitle>
+                </div>
+            </CardHeader>
+            <CardContent className="space-y-2 text-muted-foreground">
+              <p><span className="font-bold text-primary-foreground">Formative Assessment:</span> Short, interactive quizzes embedded throughout via Google Forms.</p>
+              <p><span className="font-bold text-primary-foreground">Summative Assessment:</span> A final, comprehensive quiz on Kahoot! and the submission of their Book Creator project.</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </Slide>

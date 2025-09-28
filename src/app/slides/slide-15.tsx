@@ -1,60 +1,35 @@
 import Slide from "@/components/motion-verse/slide";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { BookOpenCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PlayCircle } from "lucide-react";
 
-const examples = [
-    {
-        title: "Rocket Launch",
-        description: "A rocket pushes hot gases down (action), and the gases push the rocket up (reaction).",
-        imageId: "rocket-launch"
-    },
-    {
-        title: "Swimming",
-        description: "A swimmer pushes water backward (action), and the water pushes the swimmer forward (reaction).",
-        imageId: "swimming"
-    }
-];
-
-const Slide15 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
-  const videoUrl = "https://www.youtube.com/embed/n5gor9549cI";
+const Slide15 = () => {
   return (
     <Slide>
-      <div className="w-full max-w-6xl space-y-8">
-        <h2 className="font-headline text-4xl font-bold text-primary">Third Law in Action</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          {examples.map((example, index) => {
-            const imageData = PlaceHolderImages.find(img => img.id === example.imageId);
-            return (
-              <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 overflow-hidden flex flex-col">
-                {imageData && (
-                  <div className="relative w-full h-64">
-                    <Image
-                      src={imageData.imageUrl}
-                      alt={imageData.description}
-                      data-ai-hint={imageData.imageHint}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="text-primary">{example.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{example.description}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-        <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full md:w-1/2 mx-auto" onClick={() => onPlayVideo(videoUrl)}>
-            <PlayCircle className="mr-2 h-6 w-6" />
-            Watch Action-Reaction Examples
-        </Button>
-      </div>
+      <Card className="w-full max-w-3xl bg-card/50 backdrop-blur-sm border-accent/30 shadow-2xl shadow-accent/10">
+        <CardHeader className="items-center text-center">
+            <div className="p-4 bg-accent/20 rounded-full border-2 border-accent mb-4">
+                <BookOpenCheck className="w-16 h-16 text-accent" />
+            </div>
+          <CardTitle className="text-3xl font-bold text-accent">Project/Performance Task (Summative)</CardTitle>
+          <CardDescription className="text-muted-foreground">Your chance to apply what you've learned!</CardDescription>
+        </CardHeader>
+        <CardContent className="text-center space-y-6">
+            <div>
+                <h4 className="font-bold text-lg text-primary-foreground">Task:</h4>
+                <p className="text-muted-foreground mt-1 text-lg">Learners will use Book Creator to create a short, digital story that demonstrates a scenario where all three of Newton's laws are present.</p>
+            </div>
+            <div>
+                <h4 className="font-bold text-lg text-primary-foreground">Deliverable:</h4>
+                <p className="text-muted-foreground mt-1 text-lg">A link to their completed Book Creator project.</p>
+            </div>
+          <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground" asChild>
+            <a href="https://bookcreator.com/" target="_blank" rel="noopener noreferrer">
+              Open Book Creator
+            </a>
+          </Button>
+        </CardContent>
+      </Card>
     </Slide>
   );
 };

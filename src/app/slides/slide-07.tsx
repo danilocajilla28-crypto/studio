@@ -1,36 +1,44 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, AlertTriangle, Computer } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PlayCircle } from "lucide-react";
 
-const InfoPanel = ({ icon, title, children }: { icon: React.ReactNode, title: string, children: React.ReactNode }) => (
-    <Card className="bg-card/50 backdrop-blur-sm border-primary/20 w-full">
-        <CardHeader className="flex-row items-center gap-4 space-y-0">
-            {icon}
-            <CardTitle className="text-accent">{title}</CardTitle>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-left">
-            {children}
-        </CardContent>
-    </Card>
-);
+const Slide7 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
+    const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
+    const videoUrl = "https://www.youtube.com/embed/x4AL25llVcU";
 
-const Slide7 = () => {
   return (
     <Slide>
-        <div className="w-full max-w-4xl space-y-6">
-            <h2 className="font-headline text-4xl font-bold mb-8">Prior Knowledge & Context</h2>
-            <div className="flex flex-col md:flex-row gap-6">
-                <InfoPanel icon={<Users className="w-8 h-8 text-primary"/>} title="Target Learners">
-                    Grade 9 students, aged 14-15.
-                </InfoPanel>
-                <InfoPanel icon={<AlertTriangle className="w-8 h-8 text-primary"/>} title="Knowledge Gaps">
-                    Students are expected to have a basic understanding of force, mass, and acceleration, but may struggle with applying abstract concepts to concrete problems.
-                </InfoPanel>
-                <InfoPanel icon={<Computer className="w-8 h-8 text-primary"/>} title="Delivery Mode">
-                    The e-module will be designed for self-paced, asynchronous learning, accessible via a digital platform.
-                </InfoPanel>
+      <div className="w-full max-w-6xl space-y-8">
+        <h2 className="font-headline text-5xl font-bold text-primary text-glow">Newton's First Law (Law of Inertia)</h2>
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-4 text-left">
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed">
+                        An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force.
+                    </CardContent>
+                </Card>
+                <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
+                    <PlayCircle className="mr-2 h-6 w-6" />
+                    Watch the Tablecloth Trick
+                </Button>
             </div>
+            {inertiaImage && (
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
+                    <Image
+                        src={inertiaImage.imageUrl}
+                        alt={inertiaImage.description}
+                        data-ai-hint={inertiaImage.imageHint}
+                        width={800}
+                        height={450}
+                        className="rounded-lg object-cover w-full"
+                    />
+                </Card>
+            )}
         </div>
+      </div>
     </Slide>
   );
 };
