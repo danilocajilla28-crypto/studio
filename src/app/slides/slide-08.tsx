@@ -1,22 +1,52 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Workflow, ClipboardList, Code, Rocket, Star } from "lucide-react";
+
+const addieSteps = [
+    {
+        icon: <ClipboardList className="w-8 h-8 text-primary" />,
+        title: "Analysis",
+        description: "Identified Grade 9 students as learners, pinpointed knowledge gaps in applying physics concepts, and chose a self-paced e-module format.",
+    },
+    {
+        icon: <Workflow className="w-8 h-8 text-primary" />,
+        title: "Design",
+        description: "Set clear learning objectives, structured content logically, and planned interactive activities like simulations and quizzes.",
+    },
+    {
+        icon: <Code className="w-8 h-8 text-primary" />,
+        title: "Development",
+        description: "Created slides, graphics, and text. Integrated Phet simulations and prepared for AI-driven personalization.",
+    },
+    {
+        icon: <Rocket className="w-8 h-8 text-primary" />,
+        title: "Implementation",
+        description: "The e-module is delivered through this web-based platform, making it accessible for self-paced learning.",
+    },
+    {
+        icon: <Star className="w-8 h-8 text-primary" />,
+        title: "Evaluation",
+        description: "Formative quizzes and a summative project will assess understanding, with AI providing adaptive feedback.",
+    },
+];
 
 const Slide8 = () => {
   return (
     <Slide>
-        <div className="w-full max-w-6xl text-center">
-            <h2 className="font-headline text-5xl font-bold text-primary text-glow mb-8">Newton&apos;s Second Law</h2>
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div className="flex items-center justify-center p-8 bg-card/30 rounded-lg">
-                    <p className="font-mono text-7xl md:text-9xl font-black text-primary-foreground tracking-widest text-glow animate-subtle-float">
-                        F=ma
-                    </p>
-                </div>
-                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
-                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg">
-                       The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force. This fundamental relationship is encapsulated in the famous equation, Force equals Mass times Acceleration.
-                    </CardContent>
-                </Card>
+        <div className="w-full max-w-6xl">
+            <h2 className="font-headline text-4xl font-bold mb-8">ADDIE Model Plan</h2>
+            <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {addieSteps.map((step, index) => (
+                    <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 text-left h-full">
+                        <CardHeader className="flex-row items-center gap-4 space-y-0">
+                            {step.icon}
+                            <CardTitle className="text-lg text-primary">{step.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">{step.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
             </div>
         </div>
     </Slide>

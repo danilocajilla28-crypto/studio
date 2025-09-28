@@ -1,60 +1,46 @@
 import Slide from "@/components/motion-verse/slide";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PlayCircle } from "lucide-react";
 
-const examples = [
-    {
-        title: "Rocket Launch",
-        description: "A rocket pushes hot gases down (action), and the gases push the rocket up (reaction).",
-        imageId: "rocket-launch"
+const steps = [
+    { 
+        title: "Solving for Force (F)",
+        problem: "A 10 kg object accelerates at 2 m/s². What is the force?",
+        solution: "F = m × a → F = 10 kg × 2 m/s² = 20 N"
     },
-    {
-        title: "Pushing a Wall",
-        description: "When you push on a wall (action), the wall pushes back on you with an equal force (reaction).",
-        imageId: "pushing-wall"
-    }
+    { 
+        title: "Solving for Mass (m)",
+        problem: "A force of 50 N causes an object to accelerate at 5 m/s². What is its mass?",
+        solution: "m = F / a → m = 50 N / 5 m/s² = 10 kg"
+    },
+    { 
+        title: "Solving for Acceleration (a)",
+        problem: "A 25 kg object is pushed with a force of 100 N. What is its acceleration?",
+        solution: "a = F / m → a = 100 N / 25 kg = 4 m/s²"
+    },
 ];
 
-const Slide12 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
-  const videoUrl = "https://www.youtube.com/embed/n5tW8c347-E";
+const Slide12 = () => {
   return (
     <Slide>
-      <div className="w-full max-w-6xl space-y-8">
-        <h2 className="font-headline text-4xl font-bold text-primary">Third Law in Action</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          {examples.map((example, index) => {
-            const imageData = PlaceHolderImages.find(img => img.id === example.imageId);
-            return (
-              <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 overflow-hidden flex flex-col">
-                {imageData && (
-                  <div className="relative w-full h-64">
-                    <Image
-                      src={imageData.imageUrl}
-                      alt={imageData.description}
-                      data-ai-hint={imageData.imageHint}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="text-primary">{example.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{example.description}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <div className="w-full max-w-6xl">
+            <h2 className="font-headline text-4xl font-bold mb-8 text-primary">Step-by-Step Problem Solving: F=ma</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+                {steps.map((step, index) => (
+                    <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 text-left h-full">
+                        <CardHeader>
+                            <CardTitle className="text-xl text-primary flex items-center gap-2">
+                                <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold">{index + 1}</span>
+                                {step.title}
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <p className="text-muted-foreground"><span className="font-bold text-primary-foreground">Problem:</span> {step.problem}</p>
+                            <p className="text-primary font-bold bg-secondary p-3 rounded-md font-mono">{step.solution}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
         </div>
-        <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full md:w-1/2 mx-auto" onClick={() => onPlayVideo(videoUrl)}>
-            <PlayCircle className="mr-2 h-6 w-6" />
-            Watch Action-Reaction Animations
-        </Button>
-      </div>
     </Slide>
   );
 };

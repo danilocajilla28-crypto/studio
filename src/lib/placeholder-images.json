@@ -20,9 +20,9 @@
     },
     {
       "id": "inertia-diagram",
-      "description": "Diagram illustrating the concept of inertia with a ball on a flat surface",
-      "imageUrl": "https://images.unsplash.com/photo-1758685848123-01f7a269bfc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwaHlzaWNzJTIwZGlhZ3JhbXxlbnwwfHx8fDE3NTkwMTY2MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "physics diagram"
+      "description": "Diagram illustrating the concept of inertia with a car coming to a sudden stop",
+      "imageUrl": "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8aW5mb2dyYXBoaWN8ZW58MHx8fHwxNzU5MjM0MjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "infographic inertia"
     },
     {
       "id": "rocket-launch",
@@ -31,10 +31,10 @@
       "imageHint": "rocket launch"
     },
     {
-      "id": "pushing-wall",
-      "description": "A person pushing against a wall, demonstrating action-reaction",
-      "imageUrl": "https://images.unsplash.com/photo-1542463338719-2433baf65ba3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBwdXNoaW5nfGVufDB8fHx8MTc1OTA2ODAxMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person pushing"
+      "id": "swimming",
+      "description": "A person swimming, demonstrating action-reaction",
+      "imageUrl": "https://images.unsplash.com/photo-1580252192788-93d397902d3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzd2ltbWluZ3xlbnwwfHx8fDE3NTkyMzQzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person swimming"
     }
   ]
 }

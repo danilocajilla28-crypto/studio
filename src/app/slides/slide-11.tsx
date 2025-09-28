@@ -4,16 +4,21 @@ import { Card, CardContent } from "@/components/ui/card";
 const Slide11 = () => {
   return (
     <Slide>
-      <div className="w-full max-w-4xl text-center space-y-8">
-        <h2 className="font-headline text-5xl font-bold text-primary text-glow">Newton&apos;s Third Law</h2>
-        <h3 className="font-headline text-3xl font-bold text-primary-foreground">(Law of Action-Reaction)</h3>
-        
-        <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-center">
-            <CardContent className="p-6 text-xl text-muted-foreground leading-relaxed">
-                <p>For every action, there is an equal and opposite reaction. This means that in every interaction, there is a pair of forces acting on the two interacting objects. The size of the forces on the first object equals the size of the force on the second object.</p>
-            </CardContent>
-        </Card>
-      </div>
+        <div className="w-full max-w-6xl text-center">
+            <h2 className="font-headline text-5xl font-bold text-primary text-glow mb-8">Newton's Second Law</h2>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="flex items-center justify-center p-8 bg-card/30 rounded-lg">
+                    <p className="font-mono text-7xl md:text-9xl font-black text-primary-foreground tracking-widest text-glow animate-subtle-float">
+                        F=ma
+                    </p>
+                </div>
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 text-left">
+                    <CardContent className="p-6 text-muted-foreground leading-relaxed text-lg">
+                       The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. The direction of the acceleration is in the direction of the net force. This fundamental relationship is encapsulated in the famous equation, Force equals Mass times Acceleration.
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
     </Slide>
   );
 };

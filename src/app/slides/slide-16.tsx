@@ -1,42 +1,53 @@
 import Slide from "@/components/motion-verse/slide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Target } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Mic, FlaskConical } from "lucide-react";
 
-const quizQuestions = [
-  "A force of 20 N is applied to a 5 kg object. What is the acceleration of the object?",
-  "Which of Newton's laws explains why a passenger in a car lurches forward when the car suddenly stops?",
-  "To accelerate a less massive object with the same force as a more massive object, the less massive object will have a:",
-  "The force exerted by a baseball bat on a ball is the action force. What is the reaction force?",
-  "If you push a cart with a constant force, and the mass of the cart is doubled, the acceleration will:",
+const activities = [
+    {
+        icon: <Mic className="w-10 h-10 text-primary" />,
+        title: "Activity 1: Podcast a Law",
+        task: "Using Audacity, record a short (1-2 minute) podcast episode explaining either Newton's First or Third Law of Motion with a real-world example.",
+        deliverable: "An MP3 file of your podcast.",
+        link: "https://www.audacityteam.org/download/"
+    },
+    {
+        icon: <FlaskConical className="w-10 h-10 text-primary" />,
+        title: "Activity 2: Second Law Virtual Lab (ICT-integrated)",
+        task: "Use the Phet simulation on the previous slide to gather data. Investigate how changing force affects acceleration (at constant mass) and how changing mass affects acceleration (at constant force).",
+        deliverable: "A brief summary of your findings with supporting data.",
+        link: "#slide-13"
+    }
 ];
 
 const Slide16 = () => {
   return (
     <Slide>
       <div className="w-full max-w-6xl">
-        <h2 className="font-headline text-4xl font-bold text-accent">Short Quiz (Summative Kahoot! Assessment)</h2>
-        <p className="text-muted-foreground mb-8">A final, comprehensive quiz covering all three laws.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {quizQuestions.map((question, index) => (
-            <Card key={index} className="bg-card/50 backdrop-blur-sm border-accent/20 text-left">
-              <CardHeader>
-                <CardTitle className="text-base text-accent flex items-center gap-2">
-                    <span className="font-bold">Question {index + 1}</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">{question}</p>
-              </CardContent>
-            </Card>
-          ))}
+        <h2 className="font-headline text-4xl font-bold mb-8 text-primary">Learning Activities</h2>
+        <div className="flex flex-col md:flex-row gap-8">
+            {activities.map((activity, index) => (
+                <a key={index} href={activity.link} target={activity.link.startsWith('#') ? '_self' : '_blank'} rel="noopener noreferrer" className="flex-1 group">
+                    <Card className="h-full bg-card/50 backdrop-blur-sm border-primary/20 text-left group-hover:border-accent transition-colors">
+                        <CardHeader>
+                            <div className="flex items-center gap-4">
+                                {activity.icon}
+                                <CardTitle className="text-2xl text-accent group-hover:text-primary transition-colors">{activity.title}</CardTitle>
+                            </div>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div>
+                                <h4 className="font-bold text-primary-foreground">Task:</h4>
+                                <p className="text-muted-foreground">{activity.task}</p>
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-primary-foreground">Deliverable:</h4>
+                                <p className="text-muted-foreground">{activity.deliverable}</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </a>
+            ))}
         </div>
-        <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-pulse" asChild>
-          <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer">
-            <Target className="mr-2 h-6 w-6"/>
-            Take Final Kahoot!
-          </a>
-        </Button>
       </div>
     </Slide>
   );
