@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { slides as slideComponents } from "./slides";
 import Background from "@/components/motion-verse/background";
 import Navigation from "@/components/motion-verse/navigation";
@@ -46,6 +46,22 @@ export default function Home() {
       setCurrentSlide(slideIndex);
     }
   }, [totalSlides]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        goToNextSlide();
+      } else if (event.key === 'ArrowLeft') {
+        goToPrevSlide();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [goToNextSlide, goToPrevSlide]);
 
     const handleQuizCompletion = useCallback(async (performance: Record<string, any>) => {
     try {
