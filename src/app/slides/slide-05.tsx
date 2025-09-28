@@ -41,7 +41,7 @@ const Slide5 = ({ isVisible }: { isVisible: boolean }) => {
               <CardContent className="space-y-4 text-gray-300 p-6">
                 <div>
                   <h4 className="font-bold text-white">Materials to be Created:</h4>
-                  <p>An interactive presentation using Canva; A set of practice problems and an assessment quiz on Google Forms and Kahoot; Short, animated videos created for each law of motion.</p>
+                  <p>An interactive presentation; A set of practice problems and an assessment quiz on Google Forms and Kahoot; Short, animated videos created for each law of motion.</p>
                 </div>
                 <div>
                   <h4 className="font-bold text-white">Multimedia Elements:</h4>
