@@ -4,28 +4,47 @@ import React from 'react';
 import Slide from "@/components/motion-verse/slide";
 import { Button } from "@/components/ui/button";
 import { Rocket } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Card, CardContent } from "@/components/ui/card";
 
 const kahootUrl = "https://kahoot.it/challenge/03674253?challenge-id=5f3b2251-fa1a-4425-b53c-bca0910ca911_1759071929442";
-const kahootEmbed = "https://play.kahoot.it/v2/lobby?quizId=5f3b2251-fa1a-4425-b53c-bca0910ca911";
 
 const Slide14 = () => {
+  const kahootImage = PlaceHolderImages.find(img => img.id === 'kahoot-logo');
+
   return (
     <Slide>
       <div className="w-full max-w-5xl">
         <h2 className="font-headline text-4xl font-bold text-primary">Activity 3: Newton's Law Challenge</h2>
         <p className="text-muted-foreground mb-8">A formative check-in to test your knowledge.</p>
-        <div className="w-full max-w-4xl p-4 bg-card/50 rounded-lg mb-8">
-          <div className="aspect-w-16 aspect-h-9">
-            <iframe
-              src={kahootEmbed}
-              title="Kahoot! Quiz"
-              frameBorder="0"
-              allow="fullscreen"
-              className="w-full h-full rounded-md"
-              style={{ minHeight: '400px' }}
-            ></iframe>
-          </div>
+        
+        <div className="grid md:grid-cols-2 gap-8 items-center w-full max-w-4xl mb-8">
+            {kahootImage && (
+                <Card className="bg-card/50 backdrop-blur-sm border-primary/20 p-4">
+                    <Image
+                        src={kahootImage.imageUrl}
+                        alt={kahootImage.description}
+                        data-ai-hint={kahootImage.imageHint}
+                        width={600}
+                        height={400}
+                        className="rounded-lg object-contain w-full"
+                    />
+                </Card>
+            )}
+            <Card className="bg-card/50 backdrop-blur-sm border-primary/20">
+                <CardContent className="p-6 text-muted-foreground leading-relaxed text-left space-y-4">
+                    <h3 className="font-bold text-lg text-primary-foreground">Instructions:</h3>
+                    <ol className="list-decimal list-inside space-y-2">
+                        <li>Click the "Launch Kahoot! Now" button to open the quiz in a new tab.</li>
+                        <li>Enter a nickname to join the game.</li>
+                        <li>Answer the questions to the best of your ability.</li>
+                        <li>Once finished, you can close the Kahoot! tab and return here.</li>
+                    </ol>
+                </CardContent>
+            </Card>
         </div>
+
         <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-pulse" asChild>
           <a href={kahootUrl} target="_blank" rel="noopener noreferrer">
             <Rocket className="mr-2 h-6 w-6"/>

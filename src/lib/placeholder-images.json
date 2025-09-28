@@ -29,6 +29,12 @@
       "description": "A person pushing against a wall, demonstrating action-reaction",
       "imageUrl": "https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwdXNoaW5nJTIwd2FsbHxlbnwwfHx8fDE3NTk4OTA5ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pushing wall"
+    },
+    {
+      "id": "kahoot-logo",
+      "description": "The official logo for the Kahoot! learning platform",
+      "imageUrl": "https://images.unsplash.com/photo-1618044732182-53fab493e438?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrYWhvb3R8ZW58MHx8fHwxNzU5MDcyMjYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kahoot logo"
     }
   ]
 }
