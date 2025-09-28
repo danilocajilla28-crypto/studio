@@ -19,7 +19,7 @@ const examples = [
 ];
 
 const Slide15 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
-  const videoUrl = "https://www.youtube.com/embed/cP0IAt4aV-c";
+  const videoUrl = "https://www.youtube.com/embed/n5gor9549cI";
   return (
     <Slide>
       <div className="w-full max-w-6xl space-y-8">

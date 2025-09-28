@@ -7,7 +7,7 @@ import { PlayCircle } from "lucide-react";
 
 const Slide10 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
     const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
-    const videoUrl = "https://www.youtube.com/embed/08BFCZJn3o4";
+    const videoUrl = "https://www.youtube.com/embed/7-o_h0fA_oY";
 
   return (
     <Slide>
