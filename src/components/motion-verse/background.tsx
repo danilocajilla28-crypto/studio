@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const Background = () => {
+const Background = ({ currentSlide }: { currentSlide: number }) => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -20,51 +20,46 @@ const Background = () => {
   }, []);
 
   const appleTreeImage = PlaceHolderImages.find(img => img.id === 'apple-tree-silhouette');
+  const nebulaImage = PlaceHolderImages.find(img => img.id === 'nebula');
 
-  const parallaxStyle = (factor: number) => ({
-    transform: `translate(${mousePosition.x / -factor}px, ${mousePosition.y / -factor}px)`,
-    transition: 'transform 0.2s ease-out',
-  });
+  const parallaxStyle = (factor: number, slideFactor: number) => {
+    const slideOffset = -currentSlide * slideFactor;
+    return {
+      transform: `translate(calc(${slideOffset}px + ${mousePosition.x / -factor}px), ${mousePosition.y / -factor}px)`,
+      transition: 'transform 0.7s ease-in-out',
+    };
+  };
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#100f28] to-background">
-      <div 
-        className="absolute inset-0 opacity-50"
-        style={{ 
-            backgroundImage: 'url(/stars.svg)',
-            backgroundSize: 'cover',
-            ...parallaxStyle(50) 
-        }} 
-      />
-      <div 
-        className="absolute inset-0 opacity-20"
-        style={{ 
-            backgroundImage: 'url(/twinkling.svg)',
-            backgroundSize: 'cover',
-            animation: 'move-twink-back 200s linear infinite',
-            ...parallaxStyle(30)
-        }}
-      />
+    <div className="fixed inset-0 z-0 overflow-hidden bg-background">
+      {nebulaImage && (
+        <div
+            className="absolute inset-[-20%] w-[140%] h-[140%] opacity-50"
+            style={parallaxStyle(50, 100)} 
+        >
+            <Image
+                src={nebulaImage.imageUrl}
+                alt={nebulaImage.description}
+                fill
+                className="object-cover"
+            />
+        </div>
+      )}
+
       {appleTreeImage && (
         <div
-          className="absolute bottom-0 left-0 w-full h-full"
-          style={parallaxStyle(20)}
+          className="absolute bottom-0 left-[-10%] w-[120%] h-full"
+          style={parallaxStyle(20, 200)}
         >
           <Image
             src={appleTreeImage.imageUrl}
             alt={appleTreeImage.description}
             data-ai-hint={appleTreeImage.imageHint}
             fill
-            className="object-cover object-bottom opacity-20"
+            className="object-contain object-bottom opacity-80"
           />
         </div>
       )}
-      <style jsx>{`
-        @keyframes move-twink-back {
-            from {background-position:0 0;}
-            to {background-position:-10000px 5000px;}
-        }
-      `}</style>
     </div>
   );
 };

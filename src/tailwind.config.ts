@@ -18,7 +18,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['var(--font-inter)', 'sans-serif'],
-        headline: ['var(--font-inter)', 'sans-serif'],
+        headline: ['var(--font-montserrat)', 'var(--font-poppins)', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -54,7 +54,9 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        'thematic-red': 'hsl(var(--thematic-red))',
         'thematic-green': 'hsl(var(--thematic-green))',
+        'thematic-cyan': 'hsl(var(--thematic-cyan))',
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',

@@ -4,54 +4,75 @@
 
 @layer base {
   :root {
-    --background: 289 35% 25%; /* Deep Purple from palette */
-    --foreground: 35 76% 90%;
-    --card: 289 35% 28%;
-    --card-foreground: 35 76% 90%;
-    --popover: 289 35% 25%;
-    --popover-foreground: 35 76% 90%;
-    --primary: 349 63% 48%; /* Deep Red/Pink */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 23 93% 64%; /* Light Orange/Yellow */
-    --secondary-foreground: 289 35% 15%;
-    --muted: 289 35% 35%;
-    --muted-foreground: 289 15% 75%;
-    --accent: 14 88% 58%; /* Orange */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 359 86% 61%; /* Reddish-orange */
-    --destructive-foreground: 0 0% 100%;
-    --border: 349 63% 48% / 0.3;
-    --input: 289 35% 35%;
-    --ring: 23 93% 64%;
+    --background: 240 70% 11%; /* Midnight Blue */
+    --foreground: 0 0% 98%; /* White */
+
+    --card: 240 30% 15% / 0.5; /* Semi-transparent dark blue */
+    --card-foreground: 0 0% 95%; /* Light Gray */
+
+    --popover: 240 70% 11%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 180 100% 50%; /* Electric Cyan */
+    --primary-foreground: 240 70% 11%;
+
+    --secondary: 120 60% 34%; /* Forest Green */
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 240 30% 20%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 0 100% 35%; /* Russet Red */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 180 100% 50% / 0.2; /* Electric Cyan border */
+    --input: 240 30% 20%;
+    --ring: 180 100% 50%;
+
     --radius: 0.75rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
+
+    --chart-1: 180 100% 50%;
+    --chart-2: 0 100% 35%;
+    --chart-3: 120 60% 34%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --thematic-green: 14 88% 58%; /* Using Orange as a substitute for thematic green */
+    
+    --thematic-red: 0 100% 35%;
+    --thematic-green: 120 60% 34%;
+    --thematic-cyan: 180 100% 50%;
   }
 
   .dark {
-    --background: 289 35% 25%; /* Deep Purple from palette */
-    --foreground: 35 76% 90%;
-    --card: 289 35% 28%;
-    --card-foreground: 35 76% 90%;
-    --popover: 289 35% 25%;
-    --popover-foreground: 35 76% 90%;
-    --primary: 349 63% 48%; /* Deep Red/Pink */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 23 93% 64%; /* Light Orange/Yellow */
-    --secondary-foreground: 289 35% 15%;
-    --muted: 289 35% 35%;
-    --muted-foreground: 289 15% 75%;
-    --accent: 14 88% 58%; /* Orange */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 359 86% 61%; /* Reddish-orange */
-    --destructive-foreground: 0 0% 100%;
-    --border: 349 63% 48% / 0.3;
-    --input: 289 35% 35%;
-    --ring: 23 93% 64%;
+    --background: 240 70% 11%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 30% 15% / 0.5;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 70% 11%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 70% 11%;
+    
+    --secondary: 120 60% 34%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 30% 20%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 0 100% 35%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 180 100% 50% / 0.2;
+    --input: 240 30% 20%;
+    --ring: 180 100% 50%;
   }
 }
 
@@ -79,7 +100,7 @@
     opacity: 1;
   }
   100% {
-    transform: translateY(-100%) rotate(-360deg);
+    transform: translateY(-100%) rotate(360deg);
     opacity: 1;
   }
 }
@@ -89,7 +110,8 @@
 }
 
 @keyframes subtle-float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -99,4 +121,31 @@
 
 .animate-subtle-float {
   animation: subtle-float 6s ease-in-out infinite;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out forwards;
+}
+
+@keyframes draw-trail {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-trail {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-trail 2s ease-out forwards 0.5s;
 }

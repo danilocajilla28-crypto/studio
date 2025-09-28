@@ -3,8 +3,14 @@
     {
       "id": "apple-tree-silhouette",
       "description": "Silhouette of an apple tree against a starry sky",
-      "imageUrl": "https://images.unsplash.com/photo-1610025695307-66a9c0e4fab5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmVlJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NTkwMDQ5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tree silhouette"
+      "imageUrl": "https://images.unsplash.com/photo-1532877522026-c45ea6159237?w=800&q=80",
+      "imageHint": "tree silhouette dark"
+    },
+    {
+      "id": "nebula",
+      "description": "A colorful deep space nebula",
+      "imageUrl": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80",
+      "imageHint": "nebula space"
     },
     {
       "id": "newton-portrait",
@@ -19,15 +25,9 @@
       "imageHint": "inertia car"
     },
     {
-      "id": "rocket-launch",
+      "id": "rocket-launch-diagram",
       "description": "A rocket launching into space, demonstrating action-reaction",
-      "imageUrl": "https://images.unsplash.com/photo-1541185934-01b600ea069c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyb2NrZXQlMjBsYXVuY2h8ZW58MHx8fHwxNzU5MDAwNzg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rocket launch"
-    },
-    {
-      "id": "action-reaction",
-      "description": "A rocket launching, demonstrating Newton's Third Law (action-reaction).",
-      "imageUrl": "https://images.unsplash.com/photo-1630441979929-2357545b736b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2NrZXQlMjBkaWFncmFtfGVufDB8fHx8fDE3NTkyMDQwNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/stey-public/rocket-action-reaction.png",
       "imageHint": "rocket diagram"
     },
     {

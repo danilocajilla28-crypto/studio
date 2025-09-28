@@ -91,21 +91,20 @@ export default function Home() {
 
   const slides = useMemo(() =>
     slideComponents.map((SlideComponent, index) => {
-      const props: any = { onPlayVideo: openVideo };
+      const props: any = { onPlayVideo: openVideo, isVisible: index === currentSlide };
       // Pass onQuizComplete to Slide 16 (index 15)
       if (index === 15) { 
         props.onQuizComplete = handleQuizCompletion;
       }
       return <SlideComponent key={index} {...props} />;
-    }), [handleQuizCompletion]
+    }), [currentSlide, handleQuizCompletion]
   );
   
   return (
     <div className="relative w-full h-screen font-body overflow-hidden">
-      <Background />
+      <Background currentSlide={currentSlide} />
       <main className="relative z-10 flex items-center justify-center w-full h-full p-4 md:p-8">
-        {/* Book-like container */}
-        <div className="relative w-full h-full max-w-7xl max-h-[90vh] aspect-[16/9] bg-card/10 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
+        <div className="relative w-full h-full max-w-[80vw] max-h-[80vh] aspect-[16/9] bg-card/50 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
           <div
             className="w-full h-full flex transition-transform duration-700 ease-in-out"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
