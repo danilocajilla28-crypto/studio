@@ -17,7 +17,7 @@ const Slide5 = () => {
             </CardHeader>
             <CardContent className="space-y-4 text-muted-foreground">
               <p><span className="font-bold text-primary-foreground">Instructional Strategies:</span> Direct instruction through text and videos, interactive activities, and problem-based learning.</p>
-              <p><span className="font-bold text-primary-foreground">Chosen ICT Tools:</span> Canva, Google Forms, YouTube, Audacity, Phet Simulation, Book Creator, and Kahoot!.</p>
+              <p><span className="font-bold text-primary-foreground">Chosen ICT Tools:</span> YouTube, Audacity, Phet Simulation, Book Creator, and Kahoot!.</p>
               <p><span className="font-bold text-primary-foreground">Learning Activities:</span> Interactive quizzes, video demonstrations, and problem solving exercises.</p>
             </CardContent>
           </Card>

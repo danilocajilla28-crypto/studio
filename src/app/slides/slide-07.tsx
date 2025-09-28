@@ -20,7 +20,7 @@ const Slide7 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
                         An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force.
                     </CardContent>
                 </Card>
-                <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
+                <Button size="lg" className="bg-primary hover:bg-primary/80 text-primary-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
                     <PlayCircle className="mr-2 h-6 w-6" />
                     Watch the Tablecloth Trick
                 </Button>

@@ -149,9 +149,9 @@ export default function Home() {
       </AlertDialog>
 
       <Dialog open={!!videoUrl} onOpenChange={(open) => !open && closeVideo()}>
-        <DialogContent className="max-w-4xl w-full">
+        <DialogContent className="max-w-4xl w-full bg-background border-primary/20">
           <DialogHeader>
-            <DialogTitle>Video Demonstration</DialogTitle>
+            <DialogTitle className="text-primary">Video Demonstration</DialogTitle>
           </DialogHeader>
           {videoUrl && (
             <div className="aspect-video">

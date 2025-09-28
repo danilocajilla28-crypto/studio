@@ -50,7 +50,7 @@ const Slide12 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
             );
           })}
         </div>
-        <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full md:w-1/2 mx-auto" onClick={() => onPlayVideo(videoUrl)}>
+        <Button size="lg" className="bg-accent hover:bg-accent/80 text-accent-foreground w-full md:w-1/2 mx-auto" onClick={() => onPlayVideo(videoUrl)}>
             <PlayCircle className="mr-2 h-6 w-6" />
             Watch Action-Reaction Examples
         </Button>

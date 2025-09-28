@@ -43,7 +43,7 @@ const Slide10 = () => {
                     </Card>
                 ))}
             </div>
-             <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground" asChild>
+             <Button size="lg" className="bg-accent hover:bg-accent/80 text-accent-foreground" asChild>
                 <a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener noreferrer">
                     <PlayCircle className="mr-2 h-6 w-6" />
                     Launch Phet Simulation

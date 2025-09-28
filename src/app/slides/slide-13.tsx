@@ -49,7 +49,7 @@ const Slide13 = () => {
                         </div>
                     </CardContent>
                     <div className="p-6 pt-0">
-                         <Button className="w-full bg-primary hover:bg-primary/80" asChild>
+                         <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground" asChild>
                             <a href={activity.link} target="_blank" rel="noopener noreferrer">
                                 {activity.buttonIcon}
                                 {activity.buttonText}

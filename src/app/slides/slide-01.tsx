@@ -11,7 +11,7 @@ const Slide1 = () => {
         <h1 className="font-headline text-5xl md:text-7xl font-black mb-4 text-glow animate-subtle-float">
           Beyond the Apple: Mastering the Laws of Motion
         </h1>
-        <h2 className="font-headline text-2xl md:text-4xl font-bold mb-8 text-primary-foreground animate-subtle-float [animation-delay:-0.2s]">
+        <h2 className="font-headline text-2xl md:text-4xl font-bold mb-8 text-primary animate-subtle-float [animation-delay:-0.2s]">
           GRADE 9 FIRST QUARTER - Force, Motion, and Energy
         </h2>
         <div className="mt-8 text-muted-foreground animate-subtle-float [animation-delay:-0.4s]">

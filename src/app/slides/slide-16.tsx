@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Rocket } from "lucide-react";
 
 const kahootUrl = "https://kahoot.it/challenge/06602168?challenge-id=5f3b2251-fa1a-4425-b53c-bca0910ca911_1759072707528";
+const kahootEmbed = "https://play.kahoot.it/v2/lobby?quizId=5f3b2251-fa1a-4425-b53c-bca0910ca911";
 
 const Slide16 = () => {
     
@@ -16,7 +17,7 @@ const Slide16 = () => {
         <div className="w-full max-w-4xl p-4 bg-card/50 rounded-lg mb-8">
           <div className="aspect-w-16 aspect-h-9">
             <iframe
-              src="https://play.kahoot.it/v2/lobby?quizId=5f3b2251-fa1a-4425-b53c-bca0910ca911"
+              src={kahootEmbed}
               title="Kahoot! Quiz"
               frameBorder="0"
               allow="fullscreen"
