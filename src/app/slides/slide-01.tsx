@@ -8,7 +8,7 @@ const Slide1 = () => {
         <div className="absolute -top-12 -translate-y-full">
            <AppleIcon className="w-24 h-24 text-accent animate-fall" />
         </div>
-        <h1 className="font-headline text-5xl md:text-7xl font-black mb-4 text-accent text-glow animate-subtle-float">
+        <h1 className="font-headline text-5xl md:text-7xl font-extrabold mb-4 text-accent text-glow animate-subtle-float">
           Beyond the Apple: Mastering the Laws of Motion
         </h1>
         <h2 className="font-headline text-2xl md:text-4xl font-bold mb-8 text-primary animate-subtle-float [animation-delay:-0.2s]">
