@@ -7,7 +7,7 @@ const Slide2 = () => {
     <Slide className="lg:text-left justify-center">
       <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full max-w-6xl">
         <div className="flex justify-center items-center">
-          <LeafIcon className="w-48 h-48 md:w-64 md:h-64 text-accent opacity-80 animate-rise" />
+          <LeafIcon className="w-48 h-48 md:w-64 md:h-64 text-accent opacity-80 animate-subtle-float" />
         </div>
         <div className="space-y-4 flex flex-col justify-center">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Introduction</h2>

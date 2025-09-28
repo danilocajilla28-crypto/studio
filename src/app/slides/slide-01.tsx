@@ -1,9 +1,11 @@
 import Slide from "@/components/motion-verse/slide";
+import { LeafIcon } from "@/components/motion-verse/icons";
 
 const Slide1 = () => {
   return (
     <Slide className="justify-center text-center">
       <div className="relative flex flex-col items-center">
+        <LeafIcon className="w-24 h-24 text-accent opacity-70 absolute -top-24 -left-24 animate-subtle-float" />
         <h1 className="font-headline text-5xl md:text-7xl font-extrabold mb-4 text-accent text-glow animate-subtle-float">
           Beyond the Apple: Mastering the Laws of Motion
         </h1>
