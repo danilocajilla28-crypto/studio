@@ -27,7 +27,7 @@ const Background = () => {
   });
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#0c0a18] to-background">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#100f28] to-background">
       <div 
         className="absolute inset-0 opacity-50"
         style={{ 
