@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface NavigationProps {
@@ -8,9 +8,10 @@ interface NavigationProps {
   totalSlides: number;
   onNext: () => void;
   onPrev: () => void;
+  onDownload: () => void;
 }
 
-const Navigation: React.FC<NavigationProps> = ({ currentSlide, totalSlides, onNext, onPrev }) => {
+const Navigation: React.FC<NavigationProps> = ({ currentSlide, totalSlides, onNext, onPrev, onDownload }) => {
   return (
     <>
       <Button
@@ -32,6 +33,15 @@ const Navigation: React.FC<NavigationProps> = ({ currentSlide, totalSlides, onNe
         aria-label="Next Slide"
       >
         <ChevronRight className="h-8 w-8" />
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        onClick={onDownload}
+        className="fixed left-1/2 -translate-x-[calc(100%+1rem)] bottom-8 z-50 bg-background/30 backdrop-blur-sm border-primary/50 text-primary hover:bg-primary/20 rounded-full w-12 h-12 transition-all hover:scale-110 hover:shadow-[0_0_15px_hsl(var(--primary))]"
+        aria-label="Download Presentation"
+      >
+        <Download className="h-6 w-6" />
       </Button>
     </>
   );

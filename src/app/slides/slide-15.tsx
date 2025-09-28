@@ -3,9 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LabBeakerIcon } from "@/components/motion-verse/icons";
+import { slideData } from "./slide-data";
+
+const slideContent = slideData.find(s => s.id === 15);
 
 const Slide15 = ({ isVisible }: { isVisible: boolean }) => {
-  const phetLink = "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html";
+  if (!slideContent) return null;
+  const { title, content = [] } = slideContent;
+  const phetLink = content[2]?.text?.replace('Lab Link: ', '') || '';
 
   return (
     <Slide>
@@ -14,16 +19,16 @@ const Slide15 = ({ isVisible }: { isVisible: boolean }) => {
                 <div className="p-4 bg-accent/20 rounded-full border-2 border-accent mb-4">
                     <LabBeakerIcon className="w-16 h-16 text-accent" />
                 </div>
-              <CardTitle className="text-3xl font-bold text-accent">Activity 2: Second Law Virtual Lab</CardTitle>
+              <CardTitle className="text-3xl font-bold text-accent">{title}</CardTitle>
             </CardHeader>
             <CardContent className="text-center space-y-6">
                 <div>
                     <h4 className="font-bold text-lg text-white">Task:</h4>
-                    <p className="text-gray-300 mt-1 text-lg">Access a Phet simulation to apply Newton's Second Law, record your observations, and solve for acceleration.</p>
+                    <p className="text-gray-300 mt-1 text-lg">{content[0]?.text?.replace('Task: ', '')}</p>
                 </div>
                 <div>
                     <h4 className="font-bold text-lg text-white">Deliverable:</h4>
-                    <p className="text-gray-300 mt-1 text-lg">A screenshot or digital document with recorded data and calculations.</p>
+                    <p className="text-gray-300 mt-1 text-lg">{content[1]?.text?.replace('Deliverable: ', '')}</p>
                 </div>
               <Button size="lg" className="bg-primary hover:bg-primary/80 text-primary-foreground transition-transform hover:scale-105" asChild>
                 <a href={phetLink} target="_blank" rel="noopener noreferrer">

@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useMemo, useCallback, useEffect } from "react";
-import { slides as slideComponents } from "./slides";
+import pptxgen from "pptxgenjs";
+import { slideComponents } from "./slides";
+import { slideData } from "./slides/slide-data";
 import Background from "@/components/motion-verse/background";
 import Navigation from "@/components/motion-verse/navigation";
 import ProgressTracker from "@/components/motion-verse/progress-tracker";
@@ -177,6 +179,94 @@ export default function Home() {
     setVideoUrl(null);
   };
 
+  const handleDownload = useCallback(async () => {
+    toast({
+      title: 'Generating Presentation...',
+      description: 'Please wait while we create your PowerPoint file.',
+    });
+
+    try {
+      const pptx = new pptxgen();
+      pptx.layout = 'LAYOUT_16x9';
+
+      for (const data of slideData) {
+        const slide = pptx.addSlide();
+        slide.background = { color: '0A192F' }; // Midnight Blue
+
+        if (data.title) {
+          slide.addText(data.title, {
+            x: 0.5,
+            y: 0.25,
+            w: '90%',
+            h: 0.75,
+            fontSize: 36,
+            bold: true,
+            color: 'FFFFFF',
+            fontFace: 'Montserrat',
+          });
+        }
+
+        if (data.subtitle) {
+          slide.addText(data.subtitle, {
+            x: 0.5,
+            y: 1.0,
+            w: '90%',
+            h: 0.5,
+            fontSize: 24,
+            color: 'F87171', // Russet Red
+            fontFace: 'Montserrat',
+          });
+        }
+        
+        let yPos = 1.5;
+        if(data.content) {
+            data.content.forEach(item => {
+                if(item.text) {
+                    slide.addText(item.text, {
+                        x: 1, 
+                        y: yPos, 
+                        w: '80%', 
+                        h: 1, 
+                        fontSize: 18, 
+                        color: 'E5E7EB',
+                        fontFace: 'Inter',
+                        ...item.options
+                    });
+                    yPos += item.options?.h || 1;
+                }
+            });
+        }
+
+        if(data.images) {
+            data.images.forEach(img => {
+                slide.addImage({
+                    path: img.url,
+                    x: img.options?.x || 1,
+                    y: img.options?.y || yPos,
+                    w: img.options?.w || 4,
+                    h: img.options?.h || 2.25,
+                });
+            });
+        }
+      }
+
+      await pptx.writeFile({ fileName: 'MotionVerse-Presentation.pptx' });
+
+      toast({
+        title: 'Download Complete',
+        description: 'Your presentation has been downloaded.',
+      });
+    } catch (error) {
+      console.error('Failed to generate presentation:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Download Failed',
+        description: 'An error occurred while creating the PowerPoint file.',
+      });
+    }
+  }, [toast]);
+
+
   const slides = useMemo(() =>
     slideComponents.map((SlideComponent, index) => {
       const props: any = { onPlayVideo: openVideo, isVisible: index === currentSlide };
@@ -219,6 +309,7 @@ export default function Home() {
         totalSlides={totalSlides}
         onNext={goToNextSlide}
         onPrev={goToPrevSlide}
+        onDownload={handleDownload}
       />
       <ProgressTracker currentSlide={currentSlide} totalSlides={totalSlides} goToSlide={goToSlide} />
 

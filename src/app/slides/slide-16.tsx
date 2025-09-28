@@ -7,16 +7,20 @@ import { Rocket } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent } from "@/components/ui/card";
+import { slideData } from './slide-data';
 
-const kahootUrl = "https://kahoot.it/challenge/03674253?challenge-id=5f3b2251-fa1a-4425-b53c-bca0910ca911_1759071929442";
+const slideContent = slideData.find(s => s.id === 16);
 
 const Slide16 = () => {
   const kahootImage = PlaceHolderImages.find(img => img.id === 'kahoot-logo');
+  if (!slideContent) return null;
+  const { title, content = [] } = slideContent;
+  const kahootUrl = content[1]?.text?.replace('Kahoot Link: ', '') || '';
 
   return (
     <Slide>
       <div className="w-full max-w-5xl">
-        <h2 className="font-headline text-4xl font-bold text-accent">Activity 3: Newton's Law Challenge</h2>
+        <h2 className="font-headline text-4xl font-bold text-accent">{title}</h2>
         <p className="text-muted-foreground mb-8">A formative check-in to test your knowledge.</p>
         
         <div className="grid md:grid-cols-2 gap-8 items-center w-full max-w-4xl mb-8">
@@ -37,10 +41,9 @@ const Slide16 = () => {
                 <CardContent className="p-6 text-muted-foreground leading-relaxed text-left space-y-4">
                     <h3 className="font-bold text-lg text-primary-foreground">Instructions:</h3>
                     <ol className="list-decimal list-inside space-y-2">
-                        <li>Click the "Launch Kahoot! Now" button to open the quiz in a new tab.</li>
-                        <li>Enter a nickname to join the game.</li>
-                        <li>Answer the questions to the best of your ability.</li>
-                        <li>Once finished, you can close the Kahoot! tab and return here to continue.</li>
+                      {content[0]?.text?.replace('Instructions:\n', '').split('\n').map((item, index) => (
+                        <li key={index}>{item.substring(item.indexOf('.') + 2)}</li>
+                      ))}
                     </ol>
                 </CardContent>
             </Card>
