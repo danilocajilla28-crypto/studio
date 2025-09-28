@@ -1,5 +1,5 @@
 import Slide from "@/components/motion-verse/slide";
-import { LeafIcon1 } from "@/components/motion-verse/icons";
+import { EarthIcon } from "@/components/motion-verse/icons";
 import { Card, CardContent } from "@/components/ui/card";
 
 const Slide2 = ({ isVisible }: { isVisible: boolean }) => {
@@ -7,7 +7,7 @@ const Slide2 = ({ isVisible }: { isVisible: boolean }) => {
     <Slide className="lg:text-left">
       <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full max-w-6xl">
         <div className={`flex justify-center items-center animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-           <LeafIcon1 className="w-48 h-48 md:w-64 md:h-64 text-thematic-green opacity-80 animate-subtle-float" />
+           <EarthIcon className="w-48 h-48 md:w-64 md:h-64 text-thematic-cyan opacity-80 animate-subtle-float" />
         </div>
         <div className="space-y-4 flex flex-col justify-center">
           <h2 className={`font-headline text-3xl md:text-4xl font-black text-white animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>Introduction</h2>
