@@ -39,7 +39,8 @@ const Slide13 = ({ onPlayVideo, isVisible }: { onPlayVideo: (url:string) => void
                 src={actionReactionImage.imageUrl}
                 alt={actionReactionImage.description}
                 data-ai-hint={actionReactionImage.imageHint}
-                fill
+                width={500}
+                height={281}
                 className="object-contain"
               />
             </div>

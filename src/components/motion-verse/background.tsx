@@ -42,6 +42,7 @@ const Background = ({ currentSlide }: { currentSlide: number }) => {
                 alt={nebulaImage.description}
                 fill
                 className="object-cover"
+                priority
             />
         </div>
       )}
@@ -57,6 +58,7 @@ const Background = ({ currentSlide }: { currentSlide: number }) => {
             data-ai-hint={appleTreeImage.imageHint}
             fill
             className="object-contain object-bottom opacity-80"
+            priority
           />
         </div>
       )}
