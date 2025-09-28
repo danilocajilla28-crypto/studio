@@ -18,6 +18,10 @@ const Slide1 = ({ isVisible }: { isVisible: boolean }) => {
         <div className={`mt-8 text-gray-300 animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
           <p className="text-lg font-semibold">GRADE 9 FIRST QUARTER - Force, Motion, and Energy</p>
         </div>
+        <div className={`mt-8 text-gray-400 text-sm animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ animationDelay: '0.8s' }}>
+          <p>Student Author: Danilo L. Cajilla Jr.</p>
+          <p>Date: October 3, 2025</p>
+        </div>
       </div>
     </Slide>
   );
