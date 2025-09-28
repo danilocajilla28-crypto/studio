@@ -27,7 +27,7 @@ const Slide8 = ({ isVisible }: { isVisible: boolean }) => {
                     data-ai-hint={inertiaImage.imageHint}
                     width={500}
                     height={281}
-                    className="object-contain rounded-lg"
+                    className="object-cover rounded-lg"
                   />
               </div>
             )}
