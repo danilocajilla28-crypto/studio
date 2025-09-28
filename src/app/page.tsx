@@ -25,6 +25,38 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+const getTransitionEffect = (slideIndex: number, prevSlideIndex: number | null) => {
+    const isForward = prevSlideIndex === null || slideIndex > prevSlideIndex;
+
+    // First Law (Inertia) - Slides 8-9 (indices 7, 8)
+    if (slideIndex >= 7 && slideIndex <= 8) {
+      return isForward ? 'slide-inertia-in' : 'slide-inertia-out-reverse';
+    }
+    if (prevSlideIndex !== null && prevSlideIndex >= 7 && prevSlideIndex <= 8) {
+        return isForward ? 'slide-inertia-out' : 'slide-inertia-in-reverse';
+    }
+
+    // Second Law (F=ma) - Slides 10-12 (indices 9, 10, 11)
+    if (slideIndex >= 9 && slideIndex <= 11) {
+        return isForward ? 'slide-acceleration-in' : 'slide-deceleration-out';
+    }
+    if (prevSlideIndex !== null && prevSlideIndex >= 9 && prevSlideIndex <= 11) {
+        return isForward ? 'slide-acceleration-out' : 'slide-deceleration-in';
+    }
+
+    // Third Law (Action-Reaction) - Slide 13 (index 12)
+    if (slideIndex === 12) {
+        return isForward ? 'slide-reaction-in' : 'slide-action-out-reverse';
+    }
+     if (prevSlideIndex === 12) {
+        return isForward ? 'slide-action-out' : 'slide-reaction-in-reverse';
+    }
+    
+    // Default transition
+    return isForward ? 'slide-fade-in' : 'slide-fade-out-reverse';
+};
+
+
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [previousSlide, setPreviousSlide] = useState<number | null>(null);
@@ -32,39 +64,59 @@ export default function Home() {
   const [recommendation, setRecommendation] = useState({ nextSlide: 0, reasoning: '' });
   const { toast } = useToast();
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [transition, setTransition] = useState<{in: string, out: string}>({ in: 'slide-fade-in', out: 'slide-fade-out' });
   
   const playTransitionSound = useSound("/sounds/swoosh.mp3");
   const playInteractionSound = useSound("/sounds/click.mp3");
 
   const totalSlides = useMemo(() => slideComponents.length, []);
 
-  const goToNextSlide = useCallback(() => {
+  const changeSlide = useCallback((newSlideIndex: number) => {
+    if (newSlideIndex === currentSlide) return;
+
+    const effect = getTransitionEffect(newSlideIndex, currentSlide);
+    const isForward = newSlideIndex > currentSlide;
+
+    let inEffect = 'slide-fade-in';
+    let outEffect = 'slide-fade-out';
+
+    if (effect.includes('inertia')) {
+        inEffect = isForward ? 'slide-inertia-in' : 'slide-inertia-in-reverse';
+        outEffect = isForward ? 'slide-inertia-out' : 'slide-inertia-out-reverse';
+    } else if (effect.includes('acceleration') || effect.includes('deceleration')) {
+        inEffect = isForward ? 'slide-acceleration-in' : 'slide-deceleration-in';
+        outEffect = isForward ? 'slide-acceleration-out' : 'slide-deceleration-out';
+    } else if (effect.includes('action') || effect.includes('reaction')) {
+        inEffect = isForward ? 'slide-reaction-in' : 'slide-action-in-reverse';
+        outEffect = isForward ? 'slide-action-out' : 'slide-reaction-out-reverse';
+    } else {
+        inEffect = isForward ? 'slide-fade-in' : 'slide-fade-out-reverse';
+        outEffect = isForward ? 'slide-fade-out' : 'slide-fade-in-reverse';
+    }
+
+    setTransition({ in: inEffect, out: outEffect });
     setPreviousSlide(currentSlide);
-    setCurrentSlide((prev) => {
-      const nextSlide = Math.min(prev + 1, totalSlides - 1);
-      if (nextSlide !== prev) playTransitionSound();
-      return nextSlide;
-    });
-  }, [totalSlides, playTransitionSound, currentSlide]);
+    playTransitionSound();
+    setCurrentSlide(newSlideIndex);
+  }, [currentSlide, playTransitionSound]);
+
+
+  const goToNextSlide = useCallback(() => {
+    const nextSlide = Math.min(currentSlide + 1, totalSlides - 1);
+    changeSlide(nextSlide);
+  }, [totalSlides, currentSlide, changeSlide]);
 
   const goToPrevSlide = useCallback(() => {
-    setPreviousSlide(currentSlide);
-    setCurrentSlide((prev) => {
-      const prevSlide = Math.max(prev - 1, 0);
-      if (prevSlide !== prev) playTransitionSound();
-      return prevSlide;
-    });
-  }, [playTransitionSound, currentSlide]);
+    const prevSlide = Math.max(currentSlide - 1, 0);
+    changeSlide(prevSlide);
+  }, [currentSlide, changeSlide]);
 
   const goToSlide = useCallback((slideIndex: number) => {
     if (slideIndex >= 0 && slideIndex < totalSlides) {
-      if (slideIndex !== currentSlide) {
-        setPreviousSlide(currentSlide);
-        playTransitionSound();
-        setCurrentSlide(slideIndex);
-      }
+      changeSlide(slideIndex);
     }
-  }, [totalSlides, currentSlide, playTransitionSound]);
+  }, [totalSlides, changeSlide]);
+
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -141,21 +193,24 @@ export default function Home() {
       <Background currentSlide={currentSlide} />
       <main className="relative z-10 flex items-center justify-center w-full h-full p-4 md:p-8">
         <div className="relative w-full h-full max-w-[80vw] max-h-[80vh] aspect-[16/9] bg-card/50 backdrop-blur-lg rounded-2xl shadow-2xl shadow-black/50 border border-thematic-green/30 overflow-hidden">
-          {slides.map((slide, index) => (
-              <div
-                key={index}
-                id={`slide-${index + 1}`}
-                className={`slide-view ${
-                  index === currentSlide
-                    ? 'active'
-                    : index === previousSlide
-                    ? 'exit'
-                    : 'inactive'
-                }`}
-              >
-                {slide}
-              </div>
-            ))}
+          {slides.map((slide, index) => {
+              let animationClass = 'inactive';
+              if (index === currentSlide) {
+                animationClass = `active ${transition.in}`;
+              } else if (index === previousSlide) {
+                animationClass = `exit ${transition.out}`;
+              }
+
+              return (
+                  <div
+                    key={index}
+                    id={`slide-${index + 1}`}
+                    className={`slide-view ${animationClass}`}
+                  >
+                    {slide}
+                  </div>
+              );
+            })}
         </div>
       </main>
 
