@@ -9,7 +9,7 @@ const Slide2 = () => {
         <div className="flex justify-center items-center animate-subtle-float">
           <Leaf className="w-48 h-48 md:w-64 md:h-64 text-thematic-green opacity-80" />
         </div>
-        <div className="space-y-4 flex flex-col h-full justify-center">
+        <div className="space-y-4 flex flex-col justify-start pt-12 md:pt-0">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Introduction</h2>
           <Card className="bg-card/50 backdrop-blur-sm border-thematic-green/30">
               <CardContent className="p-4 text-muted-foreground leading-relaxed text-sm">
