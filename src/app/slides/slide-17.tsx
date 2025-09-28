@@ -4,15 +4,15 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Link } from "lucide-react";
 
 const references = [
-  { title: "Audacity", url: "#" },
-  { title: "Book Creator", url: "#" },
-  { title: "Kahoot!", url: "#" },
-  { title: "Khan Academy: Newton's laws of motion", url: "#" },
-  { title: "Phet Interactive Simulations: Forces and Motion", url: "#" },
-  { title: "The Physics Classroom: Newton's laws", url: "#" },
-  { title: "OpenStax: University Physics Volume 1", url: "#" },
-  { title: "Canva for Education", url: "#" },
-  { title: "Veritasium: The Original Double Slit Experiment", url: "#" },
+  { title: "Audacity", url: "https://www.audacityteam.org/download/" },
+  { title: "Book Creator", url: "https://bookcreator.com/" },
+  { title: "Kahoot!", url: "https://kahoot.it/" },
+  { title: "Khan Academy: Newton's laws of motion", url: "https://www.khanacademy.org/science/physics/forces-newtons-laws" },
+  { title: "Phet Interactive Simulations: Forces and Motion", url: "https://phet.colorado.edu/en/simulations/forces-and-motion-basics" },
+  { title: "The Physics Classroom: Newton's laws", url: "https://www.physicsclassroom.com/class/newtlaws" },
+  { title: "OpenStax: University Physics Volume 1", url: "https://openstax.org/books/university-physics-volume-1/pages/5-introduction" },
+  { title: "Canva for Education", url: "https://www.canva.com/education/" },
+  { title: "Veritasium: The Original Double Slit Experiment", url: "https://www.youtube.com/watch?v=Iuv6hY6zsd0" },
 ];
 
 const Slide17 = () => {

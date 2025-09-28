@@ -34,6 +34,8 @@ const Slide14: React.FC<Slide14Props> = ({ onQuizComplete }) => {
             acc[`q${index + 1}`] = answers[`q${index}`] || 'unanswered';
             return acc;
         }, {} as Record<string, string>);
+        
+        window.open('https://kahoot.it/', '_blank');
         onQuizComplete(performance);
     }
 

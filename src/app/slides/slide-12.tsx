@@ -18,7 +18,8 @@ const examples = [
     }
 ];
 
-const Slide12 = () => {
+const Slide12 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
+  const videoUrl = "https://www.youtube.com/embed/rWpVZTR2VwE";
   return (
     <Slide>
       <div className="w-full max-w-6xl space-y-8">
@@ -49,7 +50,7 @@ const Slide12 = () => {
             );
           })}
         </div>
-        <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full md:w-1/2 mx-auto">
+        <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full md:w-1/2 mx-auto" onClick={() => onPlayVideo(videoUrl)}>
             <PlayCircle className="mr-2 h-6 w-6" />
             Watch Action-Reaction Animations
         </Button>

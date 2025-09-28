@@ -6,7 +6,7 @@ const Slide1 = () => {
     <Slide className="justify-center text-center">
       <div className="relative flex flex-col items-center">
         <div className="absolute -top-12 -translate-y-full">
-           <AppleIcon className="w-16 h-16 text-accent animate-fall" />
+           <AppleIcon className="w-16 h-16 text-primary animate-fall" />
         </div>
         <h1 className="font-headline text-5xl md:text-7xl font-black mb-4 text-glow animate-subtle-float">
           Beyond the Apple
@@ -15,7 +15,7 @@ const Slide1 = () => {
           Mastering the Laws of Motion
         </h1>
         <div className="mt-8 text-muted-foreground animate-subtle-float [animation-delay:-0.4s]">
-          <h2 className="text-lg font-semibold text-primary">GRADE 9 FIRST QUARTER - Force, Motion, and Energy</h2>
+          <h2 className="text-lg font-semibold text-accent">GRADE 9 FIRST QUARTER - Force, Motion, and Energy</h2>
           <p className="mt-2">Student Author: Danilo L. Cajilla Jr.</p>
           <p>October 3, 2025</p>
         </div>

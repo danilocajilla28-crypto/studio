@@ -17,12 +17,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showRecommendation, setShowRecommendation] = useState(false);
   const [recommendation, setRecommendation] = useState({ nextSlide: 0, reasoning: '' });
   const { toast } = useToast();
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
 
   const totalSlides = useMemo(() => slideComponents.length, []);
 
@@ -74,9 +81,17 @@ export default function Home() {
     }
   }, [currentSlide, goToNextSlide, toast]);
 
+  const openVideo = (url: string) => {
+    setVideoUrl(url);
+  };
+
+  const closeVideo = () => {
+    setVideoUrl(null);
+  };
+
   const slides = useMemo(() =>
     slideComponents.map((SlideComponent, index) => {
-      const props: any = { key: index };
+      const props: any = { key: index, onPlayVideo: openVideo };
       if (index === 13) { // Slide 14 is at index 13
         props.onQuizComplete = handleQuizCompletion;
       }
@@ -132,6 +147,27 @@ export default function Home() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <Dialog open={!!videoUrl} onOpenChange={(open) => !open && closeVideo()}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Video Demonstration</DialogTitle>
+          </DialogHeader>
+          {videoUrl && (
+            <div className="aspect-video">
+              <iframe
+                width="100%"
+                height="100%"
+                src={videoUrl}
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -6,7 +6,7 @@ const InfoPanel = ({ icon, title, children }: { icon: React.ReactNode, title: st
     <Card className="bg-card/50 backdrop-blur-sm border-primary/20 w-full">
         <CardHeader className="flex-row items-center gap-4 space-y-0">
             {icon}
-            <CardTitle className="text-primary">{title}</CardTitle>
+            <CardTitle className="text-accent">{title}</CardTitle>
         </CardHeader>
         <CardContent className="text-muted-foreground text-left">
             {children}
@@ -23,10 +23,10 @@ const Slide7 = () => {
                 <InfoPanel icon={<Users className="w-8 h-8 text-primary"/>} title="Target Learners">
                     Grade 9 students, aged 14-15.
                 </InfoPanel>
-                <InfoPanel icon={<AlertTriangle className="w-8 h-8 text-accent"/>} title="Knowledge Gaps">
+                <InfoPanel icon={<AlertTriangle className="w-8 h-8 text-primary"/>} title="Knowledge Gaps">
                     Students are expected to have a basic understanding of force, mass, and acceleration, but may struggle with applying abstract concepts to concrete problems.
                 </InfoPanel>
-                <InfoPanel icon={<Computer className="w-8 h-8 text-forest-green"/>} title="Delivery Mode">
+                <InfoPanel icon={<Computer className="w-8 h-8 text-primary"/>} title="Delivery Mode">
                     The e-module will be designed for self-paced, asynchronous learning, accessible via a digital platform.
                 </InfoPanel>
             </div>

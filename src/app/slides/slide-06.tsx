@@ -5,8 +5,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlayCircle } from "lucide-react";
 
-const Slide6 = () => {
+const Slide6 = ({ onPlayVideo }: { onPlayVideo: (url: string) => void }) => {
     const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
+    const videoUrl = "https://www.youtube.com/embed/08BFCZJn1rI";
 
   return (
     <Slide>
@@ -19,7 +20,7 @@ const Slide6 = () => {
                         An object at rest stays at rest and an object in motion stays in motion with the same speed and in the same direction unless acted upon by an unbalanced force. This tendency to resist changes in a state of motion is inertia.
                     </CardContent>
                 </Card>
-                <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full">
+                <Button size="lg" className="bg-accent/80 hover:bg-accent text-accent-foreground w-full" onClick={() => onPlayVideo(videoUrl)}>
                     <PlayCircle className="mr-2 h-6 w-6" />
                     Watch a Demonstration
                 </Button>

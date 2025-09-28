@@ -23,8 +23,10 @@ const Slide15 = () => {
                 <h4 className="font-bold text-lg text-primary-foreground">Deliverable:</h4>
                 <p className="text-muted-foreground mt-1 text-lg">A link to their completed Book Creator project.</p>
             </div>
-          <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-            Open Book Creator
+          <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground" asChild>
+            <a href="https://bookcreator.com/" target="_blank" rel="noopener noreferrer">
+              Open Book Creator
+            </a>
           </Button>
         </CardContent>
       </Card>

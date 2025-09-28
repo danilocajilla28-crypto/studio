@@ -10,7 +10,7 @@ const Slide5 = () => {
           <div className="p-4 bg-primary/20 rounded-full border-2 border-primary mb-4">
             <BookOpen className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="text-3xl font-bold text-primary">Learning Objective 3</CardTitle>
+          <CardTitle className="text-3xl font-bold text-accent">Learning Objective 3</CardTitle>
         </CardHeader>
         <CardContent className="text-center text-xl text-muted-foreground">
           <p>Create a digital story using Book Creator that demonstrates a scenario where all three of Newton&apos;s laws are present.</p>

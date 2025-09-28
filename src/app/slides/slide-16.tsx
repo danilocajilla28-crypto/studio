@@ -31,9 +31,11 @@ const Slide16 = () => {
             </Card>
           ))}
         </div>
-        <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-pulse">
-          <Target className="mr-2 h-6 w-6"/>
-          Take Final Kahoot!
+        <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-pulse" asChild>
+          <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer">
+            <Target className="mr-2 h-6 w-6"/>
+            Take Final Kahoot!
+          </a>
         </Button>
       </div>
     </Slide>
