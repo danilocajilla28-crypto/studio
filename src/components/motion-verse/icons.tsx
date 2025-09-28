@@ -76,21 +76,3 @@ export const DigitalBookIcon = ({ className }: { className?: string }) => (
         <path d="M2 6V18H4V6H2z"/>
     </svg>
 );
-
-export const HockeyPuck = ({ className }: { className?: string }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" className={className} fill="none">
-        <g stroke="hsl(var(--thematic-cyan))" strokeWidth="5">
-            <path d="M100,50 L25,50" markerEnd="url(#arrowhead)" />
-            <path d="M100,50 L175,50" markerEnd="url(#arrowhead)" />
-        </g>
-        <ellipse cx="100" cy="50" rx="20" ry="10" fill="currentColor"/>
-        <path d="M25,50 C25,61 75,61 75,50 C75,39 25,39 25,50 Z" fill="currentColor"/>
-        <ellipse cx="100" cy="150" rx="20" ry="10" fill="currentColor"/>
-        <path d="M25,150 C25,161 75,161 75,150 C75,139 25,139 25,150 Z" fill="currentColor"/>
-        <defs>
-            <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="hsl(var(--thematic-cyan))" />
-            </marker>
-        </defs>
-    </svg>
-);

@@ -1,8 +1,11 @@
 import Slide from "@/components/motion-verse/slide";
 import { Card, CardContent } from "@/components/ui/card";
-import { HockeyPuck } from "@/components/motion-verse/icons";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const Slide8 = ({ isVisible }: { isVisible: boolean }) => {
+  const inertiaImage = PlaceHolderImages.find(img => img.id === 'inertia-diagram');
+
   return (
     <Slide>
       <div className="w-full max-w-6xl space-y-8">
@@ -16,9 +19,18 @@ const Slide8 = ({ isVisible }: { isVisible: boolean }) => {
                     </CardContent>
                 </Card>
             </div>
-            <div className={`relative w-full aspect-video flex items-center justify-center animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{animationDelay: '0.6s'}}>
-                <HockeyPuck className="w-48 h-48 text-white" />
-            </div>
+            {inertiaImage && (
+              <div className={`relative w-full aspect-video flex items-center justify-center animate-slide-in ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{animationDelay: '0.6s'}}>
+                  <Image
+                    src={inertiaImage.imageUrl}
+                    alt={inertiaImage.description}
+                    data-ai-hint={inertiaImage.imageHint}
+                    width={500}
+                    height={281}
+                    className="object-contain rounded-lg"
+                  />
+              </div>
+            )}
         </div>
       </div>
     </Slide>
