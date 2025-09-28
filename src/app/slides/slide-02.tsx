@@ -4,12 +4,12 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const Slide2 = () => {
   return (
-    <Slide className="lg:text-left">
-      <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full max-w-6xl h-full">
+    <Slide className="lg:text-left justify-center">
+      <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full max-w-6xl">
         <div className="flex justify-center items-center animate-subtle-float">
           <Leaf className="w-48 h-48 md:w-64 md:h-64 text-thematic-green opacity-80" />
         </div>
-        <div className="space-y-4 flex flex-col justify-start pt-12 md:pt-0">
+        <div className="space-y-4 flex flex-col justify-center">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Introduction</h2>
           <Card className="bg-card/50 backdrop-blur-sm border-thematic-green/30">
               <CardContent className="p-4 text-muted-foreground leading-relaxed text-sm">
