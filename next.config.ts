@@ -42,20 +42,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  webpack: (config, { isServer }) => {
-    config.module.rules.push({
-      test: /\.mp3$/,
-      use: {
-        loader: 'file-loader',
-        options: {
-          name: '[name].[ext]',
-          publicPath: '/', // Serve from the root
-          outputPath: 'sounds/', // Output to public/sounds
-        },
-      },
-    });
-    return config;
-  },
 };
 
 export default nextConfig;
